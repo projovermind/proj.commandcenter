@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-16",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-16)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 지정학 긴장 고조, 방산주 매수 신호 강화 ⚔️5 🔍1 `G:0 N:0`\n   → LMT(Lockheed Martin) - 미국 제조업 리쇼어링 + 방산 예산 증가 수혜, RTX(Raytheon) - 미사일·엔진 공급 강화, 지정학 프리미엄\n2. Risk-Off 로테이션, 고배당 에너지주로 자금 회귀 ⚔️4 🔍1 `G:0 N:0`\n   → CVX(Chevron) - 퍼미안 생산 + 3.6% 배당, 유가 강세 지속, XOM(ExxonMobil) - 상·하류 통합 밸류체인, 2.6% 안정 배당\n3. FDA 신약 승인 쇼장, 바이오 이벤트 드리븐 본격화 ⚔️3 🔍1 `G:0 N:0`\n   → AMGN(Amgen) - MariTide 비만치료제 + 바이오시밀러 확대, 저P/E 25.7배, GILD(Gilead) - HIV/HCV 프랜차이즈 + 항암 CAR-T 강화\n4. 한국 조선주 슈퍼사이클 재확인, 선가 상승 지속 ⚔️3 🔍1 `G:3 N:0`\n   → HD현대조선해양 - LNG선·컨테이너선 수주 호조, 선가 상승 + 수주잔고 사상 최대, 한화오션 - 해양플랜트 발주 회복 기대, 조선 수주 모멘텀 지속\n5. GLP-1 비만치료제 시장 글로벌 확산, 제약 수혜 가속 ⚔️5 🔍1 `G:0 N:0`\n   → AMGN(Amgen) - MariTide 비만치료제 파이프라인, 경쟁 우위 확보, 국내 제약주 - 기술수출·임상 모멘텀 보유 중소형 바이오주 선별 기회\n\n**🇰🇷 국내 수혜종목 TOP**\n1. HD현대조선해양, 조선 슈퍼사이클 최대 수혜주 ⚔️2 🔍1 `G:1 N:5`\n2. 한화오션, 해양플랜트 발주 회복으로 실적 개선 시작 ⚔️3 🔍2 `G:24 N:10`\n3. KB금융, 고배당 + 밸류업 이중 투자 매력 ⚔️3 🔍1 `G:0 N:1`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. LMT, 저평가(P/E 30배) + 배당 2.1% + 제조업 리쇼어링 ⚔️4 🔍1 `G:0 N:1`\n2. CVX, 에너지 섹터 강세 + 3.6% 고배당 + 유가 상승 수혜 ⚔️4 🔍1 `G:0 N:1`\n3. AMGN, 비만치료제 + 저P/E 25.7배 + 2.8% 배당 ⚔️5 🔍1 `G:0 N:0`\n4. RTX, 방산 테마 강화 + 지정학 프리미엄 지속 ⚔️4 🔍2 `G:53 N:1`\n\n**🔄 역발상**\n1. TSM, 지정학 공포 속 저평가(P/E 32.6배) 기회 포착 ⚔️5 🔍1 `G:0 N:0`\n2. 경기 둔화 시, 전통 경기방어주보다 제약·에너지 고배당주가 우월 ⚔️3 🔍1 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "지정학 긴장 고조, 방산주 매수 신호 강화",
+        "query": "방산주 추천 2026",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 4820,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "Risk-Off 로테이션, 고배당 에너지주로 자금 회귀",
+        "query": "에너지주 고배당 투자",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 19376,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "FDA 신약 승인 쇼장, 바이오 이벤트 드리븐 본격화",
+        "query": "바이오주 신약 임상결과",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 72280,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "한국 조선주 슈퍼사이클 재확인, 선가 상승 지속",
+        "query": "조선주 주가 전망",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 99648,
+        "google_trend": 3,
+        "naver_suggest": 0
+      },
+      {
+        "title": "GLP-1 비만치료제 시장 글로벌 확산, 제약 수혜 가속",
+        "query": "GLP-1 비만약 수혜주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 405,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "HD현대조선해양, 조선 슈퍼사이클 최대 수혜주",
+        "query": "현대조선 주가",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 291363,
+        "google_trend": 1,
+        "naver_suggest": 5
+      },
+      {
+        "title": "한화오션, 해양플랜트 발주 회복으로 실적 개선 시작",
+        "query": "한화오션 주가",
+        "competition": 3,
+        "volume": 2,
+        "yt_estimated": 118442,
+        "google_trend": 24,
+        "naver_suggest": 10
+      },
+      {
+        "title": "KB금융, 고배당 + 밸류업 이중 투자 매력",
+        "query": "KB금융 배당수익률",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 92044,
+        "google_trend": 0,
+        "naver_suggest": 1
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "LMT, 저평가(P/E 30배) + 배당 2.1% + 제조업 리쇼어링",
+        "query": "LMT 주가",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 40338,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "CVX, 에너지 섹터 강세 + 3.6% 고배당 + 유가 상승 수혜",
+        "query": "CVX 주가",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 12605,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "AMGN, 비만치료제 + 저P/E 25.7배 + 2.8% 배당",
+        "query": "AMGN 주가",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3203,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "RTX, 방산 테마 강화 + 지정학 프리미엄 지속",
+        "query": "RTX 주가",
+        "competition": 4,
+        "volume": 2,
+        "yt_estimated": 45493,
+        "google_trend": 53,
+        "naver_suggest": 1
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "TSM, 지정학 공포 속 저평가(P/E 32.6배) 기회 포착",
+        "query": "TSM 대만 반도체 투자",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1917,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "경기 둔화 시, 전통 경기방어주보다 제약·에너지 고배당주가 우월",
+        "query": "경기침체 대비 배당주",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 60949,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

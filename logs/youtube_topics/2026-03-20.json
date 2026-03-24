@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-20",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-20)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 유가 상승 에너지 배당주 쏠림 ⚔️3 🔍1 `G:0 N:0`\n   → CVX - 퍼미안 분지 생산 배당 3.6% 고수익, XOM - 업스트림 다운스트림 밸류체인\n2. AI 서버 호조 반도체 저평가 매수 ⚔️5 🔍1 `G:0 N:0`\n   → TSM - P/E 32.9 섹터 58.2 대비 저평가 기회, 삼성전자 - HBM AI 서버 수요 확대\n3. 신약 파이프라인 호전 바이오제약 ⚔️3 🔍1 `G:0 N:2`\n   → AMGN - MariTide 비만치료제 배당 2.8%, REGN - Dupixent 블록버스터 면역항암\n4. 관세 전쟁 미국 리쇼어링 방산주 ⚔️5 🔍1 `G:0 N:0`\n   → LMT - P/E 29.9 저평가 미국 제조 리쇼어링, 현대중공업 - 조선 LNG선 슈퍼사이클\n5. GLP-1 비만치료제 시장 폭발 ⚔️3 🔍1 `G:1 N:1`\n   → AMGN - 비만 치료제 경쟁 본격화, REGN - 대사질환 치료제 파이프라인\n\n**🇰🇷 국내 수혜종목 TOP**\n1. 삼성전자 AI 서버 HBM 수요 반도체 +17.6% ⚔️2 🔍3 `G:41 N:10`\n2. 현대중공업 LNG선 슈퍼사이클 조선 +17.5% ⚔️2 🔍2 `G:1 N:10`\n3. SK하이닉스 메모리 업황 회복 HBM 실적 ⚔️3 🔍1 `G:0 N:1`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. CVX 에너지 강세 배당 3.6% 고수익 ⚔️4 🔍1 `G:0 N:1`\n2. TSM P/E 저평가 AI칩 수요 확대 ⚔️4 🔍1 `G:0 N:0`\n3. MSFT 클라우드 AI 어닝알파 옵션 매매선도 ⚔️1 🔍2 `G:0 N:0`\n4. AMGN 비만치료제 배당 2.8% 수익형 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. 바이오 섹터 후발 스코어 GILD REGN 매도 ⚔️3 🔍1 `G:0 N:0`\n2. 금융주 저평가 JPM P/E 14.4배 금리 수혜 ⚔️5 🔍1 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "유가 상승 에너지 배당주 쏠림",
+        "query": "에너지주 배당 수익률",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 184709,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AI 서버 호조 반도체 저평가 매수",
+        "query": "반도체 저평가 AI칩",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 919,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "신약 파이프라인 호전 바이오제약",
+        "query": "신약 개발 바이오주",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 86521,
+        "google_trend": 0,
+        "naver_suggest": 2
+      },
+      {
+        "title": "관세 전쟁 미국 리쇼어링 방산주",
+        "query": "방산주 관세 수혜",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 453,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "GLP-1 비만치료제 시장 폭발",
+        "query": "비만치료제 시장 전망",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 53509,
+        "google_trend": 1,
+        "naver_suggest": 1
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "삼성전자 AI 서버 HBM 수요 반도체 +17.6%",
+        "query": "삼성전자 주가 전망",
+        "competition": 2,
+        "volume": 3,
+        "yt_estimated": 651296,
+        "google_trend": 41,
+        "naver_suggest": 10
+      },
+      {
+        "title": "현대중공업 LNG선 슈퍼사이클 조선 +17.5%",
+        "query": "현대중공업 주가",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 626784,
+        "google_trend": 1,
+        "naver_suggest": 10
+      },
+      {
+        "title": "SK하이닉스 메모리 업황 회복 HBM 실적",
+        "query": "SK하이닉스 메모리 가격",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 147277,
+        "google_trend": 0,
+        "naver_suggest": 1
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "CVX 에너지 강세 배당 3.6% 고수익",
+        "query": "CVX 주가",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 12560,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "TSM P/E 저평가 AI칩 수요 확대",
+        "query": "TSM 반도체",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 17676,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "MSFT 클라우드 AI 어닝알파 옵션 매매선도",
+        "query": "MSFT Azure 클라우드",
+        "competition": 1,
+        "volume": 2,
+        "yt_estimated": 1646781,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AMGN 비만치료제 배당 2.8% 수익형",
+        "query": "AMGN 주가",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3221,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "바이오 섹터 후발 스코어 GILD REGN 매도",
+        "query": "바이오주 조정",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 132754,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "금융주 저평가 JPM P/E 14.4배 금리 수혜",
+        "query": "금융주 배당 수익률",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 9149,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-14",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-14)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 신약 승인 러시, 바이오제약 강세장 진입 ⚔️4 🔍1 `G:0 N:0`\n   → AMGN - MariTide 비만치료제 임상 진전, REGN - Dupixent 블록버스터 + 면역항암 파이프라인\n2. 미중 무역전쟁 심화, 방산·산업재 구조적 수혜 ⚔️4 🔍1 `G:0 N:0`\n   → LMT - 미국 제조업 리쇼어링 수혜 (P/E 저평가), GE - 미국 내 생산 기반 강점 + EV 충전 인프라\n3. GLP-1 비만치료제 글로벌 승인 가속, 제약사 실적 턴어라운드 ⚔️5 🔍1 `G:0 N:0`\n   → AMGN - MariTide 후발 경쟁력, GILD - 대사질환 포트폴리오 확대\n4. 금리 인상 장기화, 고배당 방어주 재평가 ⚔️5 🔍1 `G:0 N:0`\n   → CVX - 3.7% 고배당 + 유가 상승 모멘텀, JPM - 은행 순이자마진 확대\n5. 에너지·유틸리티 섹터 반등, 겨울 날씨·지정학 수혜 ⚔️2 🔍1 `G:0 N:0`\n   → CVX - 퍼미안 분지 생산 확대, XLE 에너지 ETF - 섹터 로테이션 +4.6%\n\n**🇰🇷 국내 수혜종목 TOP**\n1. HD한국조선해양, LNG선 수주 슈퍼사이클 본격화 ⚔️4 🔍1 `G:0 N:0`\n2. 삼성바이오로직스, 글로벌 CDMO 수요 + 기술수출 가속 ⚔️4 🔍1 `G:0 N:0`\n3. KB금융, 금리 인상 NIM 확대 + 밸류업 고배당 수혜 ⚔️5 🔍1 `G:0 N:0`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. MSFT, Azure AI 통합 어닝알파 + 스마트머니 매수 감지 ⚔️1 🔍2 `G:0 N:0`\n2. LMT, 관세 리쇼어링 수혜 + P/E 저평가 + 배당 2.1% ⚔️5 🔍1 `G:0 N:0`\n3. CVX, 에너지 섹터 강세 + 3.7% 고배당 + 옵션 모멘텀 ⚔️5 🔍1 `G:0 N:0`\n4. AMGN, MariTide 비만약 파이프라인 + 2.7% 배당 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. 반도체 약세 속 AVGO 어닝알파, 저평가 선별 기회 ⚔️4 🔍1 `G:0 N:0`\n2. 에너지주 언론 외면 속 데이터상 강세 지속, 수급 기회 ⚔️3 🔍1 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "신약 승인 러시, 바이오제약 강세장 진입",
+        "query": "바이오주 신약 승인 수혜",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 14824,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "미중 무역전쟁 심화, 방산·산업재 구조적 수혜",
+        "query": "관세 무역전쟁 국방주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 14915,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "GLP-1 비만치료제 글로벌 승인 가속, 제약사 실적 턴어라운드",
+        "query": "GLP-1 비만약 수혜주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 283,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "금리 인상 장기화, 고배당 방어주 재평가",
+        "query": "금리 인상 배당주 수혜",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 8582,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "에너지·유틸리티 섹터 반등, 겨울 날씨·지정학 수혜",
+        "query": "유가 상승 에너지주",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 778673,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "HD한국조선해양, LNG선 수주 슈퍼사이클 본격화",
+        "query": "한국조선해양 주가 전망 LNG선",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 39135,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "삼성바이오로직스, 글로벌 CDMO 수요 + 기술수출 가속",
+        "query": "삼성바이오로직스 신약 기술수출",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 13878,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "KB금융, 금리 인상 NIM 확대 + 밸류업 고배당 수혜",
+        "query": "KB금융 배당주 금리 수혜",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1153,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "MSFT, Azure AI 통합 어닝알파 + 스마트머니 매수 감지",
+        "query": "마이크로소프트 클라우드 AI",
+        "competition": 1,
+        "volume": 2,
+        "yt_estimated": 7772308,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "LMT, 관세 리쇼어링 수혜 + P/E 저평가 + 배당 2.1%",
+        "query": "록히드마틴 방산주 수혜",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 2585,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "CVX, 에너지 섹터 강세 + 3.7% 고배당 + 옵션 모멘텀",
+        "query": "셰브론 유가 고배당",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 261,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AMGN, MariTide 비만약 파이프라인 + 2.7% 배당",
+        "query": "암젠 신약 개발 수혜",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1157,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "반도체 약세 속 AVGO 어닝알파, 저평가 선별 기회",
+        "query": "반도체 저평가 선별 기회",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 20851,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "에너지주 언론 외면 속 데이터상 강세 지속, 수급 기회",
+        "query": "에너지주 저평가 구간 매수",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 81956,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

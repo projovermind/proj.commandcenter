@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-18",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-18)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. FDA 신약 러시, 비만치료제 승인 임박 ⚔️5 🔍1 `G:0 N:0`\n   → AMGN - MariTide 비만치료제 파이프라인 임상 진행, REGN - Dupixent 블록버스터 + 면역항암제 포트폴리오\n2. 트럼프 관세 정책, 방산·리쇼어링주 수혜 ⚔️5 🔍1 `G:0 N:0`\n   → RTX - 패트리어트 미사일·프랫앤휘트니 엔진 수혜, LMT - 미국 제조업 리쇼어링 직접 수혜\n3. 이란 분쟁 영향 유가 급등, 에너지주 강세 ⚔️2 🔍1 `G:7 N:0`\n   → XOM - 배당 2.6% + 유가 모멘텀 동시 수혜, CVX - 고배당 3.6% 극대화\n4. AI 인프라 투자 확대, 클라우드·반도체 사이클 ⚔️2 🔍1 `G:3 N:0`\n   → AMZN - AWS AI 서비스 성장 가속 중, NVDA - P/E 37.4 저평가 + AI 칩 수요 폭증\n5. HBM 수요 폭발, 국내 메모리 반도체 슈퍼 사이클 ⚔️2 🔍1 `G:0 N:2`\n   → 삼성전자 - HBM 수익성 급증 + AI 서버 수혜 집중, SK하이닉스 - 메모리 업황 회복으로 마진 확대\n\n**🇰🇷 국내 수혜종목 TOP**\n1. 삼성전자, HBM 슈퍼 사이클 선두 수혜주 ⚔️4 🔍1 `G:0 N:0`\n2. SK하이닉스, 메모리 가격 반등으로 마진 확대 ⚔️3 🔍1 `G:0 N:0`\n3. 네이버, 광고 회복 + AI 전환 모멘텀 가속 ⚔️1 🔍2 `G:0 N:0`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. XOM, 에너지 리더 + 배당 매력(2.6%) ⚔️2 🔍1 `G:0 N:0`\n2. NVDA, 저평가(P/E 37.4) + AI 칩 수요 폭증 ⚔️3 🔍1 `G:0 N:0`\n3. AMZN, AWS AI 서비스 성장 가속 신호 ⚔️1 🔍2 `G:0 N:0`\n4. AMGN, 배당(2.8%) + 비만치료제 신성장 기대 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. 바이오 뉴스 최강(152건)인데 종목은 약세? 포지션 리셋 경고 ⚔️4 🔍1 `G:0 N:0`\n2. 조선주 +13% 강세 중, 수주 사이클 정점 주의 신호 ⚔️3 🔍1 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "FDA 신약 러시, 비만치료제 승인 임박",
+        "query": "GLP-1 비만약 FDA",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 753,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "트럼프 관세 정책, 방산·리쇼어링주 수혜",
+        "query": "관세 정책 방산주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1836,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "이란 분쟁 영향 유가 급등, 에너지주 강세",
+        "query": "유가 상승 에너지주",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 806033,
+        "google_trend": 7,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AI 인프라 투자 확대, 클라우드·반도체 사이클",
+        "query": "AI 인프라 클라우드",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 253703,
+        "google_trend": 3,
+        "naver_suggest": 0
+      },
+      {
+        "title": "HBM 수요 폭발, 국내 메모리 반도체 슈퍼 사이클",
+        "query": "HBM 메모리 반도체",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 640271,
+        "google_trend": 0,
+        "naver_suggest": 2
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "삼성전자, HBM 슈퍼 사이클 선두 수혜주",
+        "query": "삼성전자 HBM 수익성",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 14785,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "SK하이닉스, 메모리 가격 반등으로 마진 확대",
+        "query": "SK하이닉스 메모리 칩",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 55143,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "네이버, 광고 회복 + AI 전환 모멘텀 가속",
+        "query": "네이버 AI 광고 실적",
+        "competition": 1,
+        "volume": 2,
+        "yt_estimated": 1848634,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "XOM, 에너지 리더 + 배당 매력(2.6%)",
+        "query": "XOM 에너지주 배당",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 904758,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "NVDA, 저평가(P/E 37.4) + AI 칩 수요 폭증",
+        "query": "NVDA AI 칩 실적",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 73817,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AMZN, AWS AI 서비스 성장 가속 신호",
+        "query": "AMZN AWS 클라우드",
+        "competition": 1,
+        "volume": 2,
+        "yt_estimated": 3601513,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AMGN, 배당(2.8%) + 비만치료제 신성장 기대",
+        "query": "AMGN 비만약 파이프라인",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 181,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "바이오 뉴스 최강(152건)인데 종목은 약세? 포지션 리셋 경고",
+        "query": "바이오 섹터 약세",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 37125,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "조선주 +13% 강세 중, 수주 사이클 정점 주의 신호",
+        "query": "조선주 수주 전망",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 99927,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,553 @@
+#!/usr/bin/env python3
+"""
+프로젝트 기반 비디오 프롬프트 생성기
+Discord 명령어: $캐릭터추가, $오브젝트추가, $프롬프트화
+프로젝트 구조: @프로젝트명/캐릭터, @프로젝트명/오브젝트
+"""
+
+import json
+import re
+import os
+from typing import Dict, Optional, List
+from pathlib import Path
+
+class CharacterVideoPromptGenerator:
+    """프로젝트 기반 비디오 프롬프트 생성기"""
+
+    def __init__(self, base_dir: str = None):
+        if base_dir is None:
+            base_dir = os.path.dirname(__file__)
+        
+        self.base_dir = base_dir
+        self.current_project = None
+        
+        # LLM 클라이언트
+        try:
+            import sys
+            sys.path.insert(0, "/Volumes/Core/Vault/💻 Projects/Project Overmind/src")
+            from utils.llm_client import call_llm, LLMModel
+            self.call_llm = call_llm
+            self.llm_model = LLMModel.FAST  # GLM-4.7-flash 사용 (OpenAI 의존성 없음)
+            self.use_llm = True
+        except Exception as e:
+            print(f"⚠️ LLM 클라이언트 로드 실패: {e}")
+            self.use_llm = False
+    
+    def set_project(self, project_name: str):
+        """프로젝트 설정"""
+        project_name = project_name.replace("@", "")
+        project_dir = os.path.join(self.base_dir, f"@{project_name}")
+
+        if not os.path.exists(project_dir):
+            os.makedirs(project_dir)
+
+        # 파일 경로 정의
+        characters_file = os.path.join(project_dir, "characters.json")
+        objects_file = os.path.join(project_dir, "objects.json")
+
+        # 프로젝트 정보 저장
+        self.current_project = {
+            "name": project_name,
+            "dir": project_dir,
+            "characters_file": characters_file,
+            "objects_file": objects_file,
+            "characters": self._load_json(characters_file, "characters"),
+            "objects": self._load_json(objects_file, "objects")
+        }
+
+        return f"✅ 프로젝트 @{project_name} 로드 완료"
+    
+    def _load_json(self, filepath: str, key: str) -> Dict:
+        """JSON 파일 로드"""
+        try:
+            with open(filepath, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                return data.get(key, {})
+        except FileNotFoundError:
+            # 파일 생성
+            with open(filepath, 'w', encoding='utf-8') as f:
+                json.dump({key: {}}, f, ensure_ascii=False, indent=2)
+            return {}
+    
+    def _save_json(self, filepath: str, key: str, data: Dict):
+        """JSON 파일 저장"""
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump({key: data}, f, ensure_ascii=False, indent=2)
+
+    def add_character(self, project_name: str, character_name: str):
+        """
+        새 캐릭터 추가
+        Usage: $캐릭터추가 @프로젝트 캐릭터명
+        """
+        self.set_project(project_name)
+        character_name = character_name.replace("@", "")
+
+        if character_name in self.current_project["characters"]:
+            return f"⚠️ @{character_name} 캐릭터가 이미 존재합니다."
+
+        self.current_project["characters"][character_name] = {
+            "name": character_name
+        }
+
+        self._save_json(self.current_project["characters_file"], "characters", self.current_project["characters"])
+        return f"✅ @{character_name} 캐릭터가 추가되었습니다! (프로젝트: @{self.current_project['name']})"
+    
+    def delete_character(self, project_name: str, character_name: str):
+        """
+        캐릭터 삭제
+        Usage: $캐릭터삭제 @프로젝트 캐릭터명
+        """
+        self.set_project(project_name)
+        character_name = character_name.replace("@", "")
+        
+        if character_name not in self.current_project["characters"]:
+            return f"⚠️ @{character_name} 캐릭터가 존재하지 않습니다."
+        
+        del self.current_project["characters"][character_name]
+        self._save_json(self.current_project["characters_file"], "characters", self.current_project["characters"])
+        return f"✅ @{character_name} 캐릭터가 삭제되었습니다! (프로젝트: @{self.current_project['name']})"
+
+    def delete_object(self, project_name: str, object_name: str):
+        """
+        오브젝트 삭제
+        Usage: $오브젝트삭제 @프로젝트 오브젝트명
+        """
+        self.set_project(project_name)
+        object_name = object_name.replace("@", "")
+        
+        if object_name not in self.current_project["objects"]:
+            return f"⚠️ @{object_name} 오브젝트가 존재하지 않습니다."
+        
+        del self.current_project["objects"][object_name]
+        self._save_json(self.current_project["objects_file"], "objects", self.current_project["objects"])
+        return f"✅ @{object_name} 오브젝트가 삭제되었습니다! (프로젝트: @{self.current_project['name']})"
+
+    def add_object(self, project_name: str, object_name: str, description: str, keywords: List[str] = None):
+        """
+        새 오브젝트 추가
+        Usage: $오브젝트추가 @프로젝트 @오브젝트명 [설명]
+        """
+        self.set_project(project_name)
+        object_name = object_name.replace("@", "")
+
+        if object_name in self.current_project["objects"]:
+            return f"⚠️ @{object_name} 오브젝트가 이미 존재합니다."
+
+        # 키워드 자동 추출 (선택적)
+        if keywords is None:
+            keywords = []
+
+        self.current_project["objects"][object_name] = {
+            "name": object_name,
+            "description": description,
+            "keywords": keywords
+        }
+
+        self._save_json(self.current_project["objects_file"], "objects", self.current_project["objects"])
+        return f"✅ @{object_name} 오브젝트가 추가되었습니다!\n설명: {description}\n프로젝트: @{self.current_project['name']}"
+
+    def get_character(self, name: str) -> Optional[Dict]:
+        """캐릭터 정보 조회"""
+        name = name.replace("@", "")
+        return self.characters.get(name)
+
+    def get_object(self, name: str) -> Optional[Dict]:
+        """오브젝트 정보 조회"""
+        name = name.replace("@", "")
+        return self.objects.get(name)
+
+    def split_into_segments(self, text: str, use_llm: bool = False) -> List[str]:
+        """
+        텍스트를 의미 단위로 분절
+        더 세분화된 분절: 문장 단위 + 접속사 기준 분리
+        """
+        # 1차: 빈 줄 기준 분리
+        initial_segments = re.split(r'\n\s*\n|\n\n', text.strip())
+        
+        # 각 분절 정리
+        cleaned_segments = []
+        for seg in initial_segments:
+            seg = seg.strip()
+            if seg:
+                cleaned_segments.append(seg)
+        
+        # 2차: 각 분절 내에서 문장 단위로 분리 + 세분화
+        final_segments = []
+        for segment in cleaned_segments:
+            # 문장 분리 (. ! ? 기준) + 쉼표, 접속사 기준 추가 분리
+            sentences = re.split(r'(?<=[.!?])\s+', segment)
+            
+            for sentence in sentences:
+                sentence = sentence.strip()
+                if not sentence:
+                    continue
+                
+                # 추가 분리: 접속사 기준 (여기에, 그리고, 그래서, 따라서, 하지만, 그런데, 또한, 이렇게)
+                # 접속사로 시작하면 이전 문장과 분리
+                connectors = ['여기에', '그리고', '그래서', '따라서', '하지만', '그런데', '또한', '이렇게', '또', '더욱이', '아울러']
+                
+                # 접속사가 문장 중간에 있으면 분리 시도
+                sub_parts = [sentence]
+                for connector in connectors:
+                    new_parts = []
+                    for part in sub_parts:
+                        # 접속사로 시작하는지 확인
+                        if part.startswith(connector) and len(new_parts) > 0:
+                            # 이전 문장과 분리
+                            new_parts.append(part)
+                        else:
+                            # 접속사 앞에서 분리 (쉼표 + 접속사)
+                            pattern = rf',\s*{connector}'
+                            if re.search(pattern, part):
+                                splits = re.split(rf'(,\s*{connector})', part, maxsplit=1)
+                                if len(splits) > 1:
+                                    new_parts.append(splits[0].strip())
+                                    new_parts.append(splits[1].strip() + splits[2].strip() if len(splits) > 2 else splits[1].strip())
+                                else:
+                                    new_parts.append(part)
+                            else:
+                                new_parts.append(part)
+                    sub_parts = new_parts
+                
+                final_segments.extend(sub_parts)
+        
+        # LLM 그룹핑 비활성화 (세분화가 목표이므로)
+        # if use_llm and self.use_llm and len(final_segments) > 1:
+        #     try:
+        #         final_segments = self._llm_group_by_meaning(final_segments)
+        #     except Exception as e:
+        #         print(f"⚠️ LLM 의미 그룹핑 실패, 기본 방식 사용: {e}")
+        
+        return final_segments
+    
+    def _llm_group_by_meaning(self, segments: List[str]) -> List[str]:
+        """LLM으로 의미 단위 재그룹핑"""
+        
+        system_prompt = """You are a text segmentation expert.
+
+Given a list of text segments, group them by semantic meaning.
+
+Rules:
+1. Each group should have 1-2 sentences maximum
+2. Group sentences that share the same topic or context
+3. Keep related information together
+4. Separate different topics into different groups
+
+Output format:
+Return ONLY the grouped segments, one per line, with | separator between groups.
+Example: First group content here | Second group content here | Third group content here
+
+Do NOT explain, just output the grouped segments."""
+
+        user_prompt = "Segments to group:\n" + "\n".join(f"{i+1}. {seg}" for i, seg in enumerate(segments))
+        
+        response = self.call_llm(
+            user_prompt=user_prompt,
+            system=system_prompt,
+            model=self.llm_model
+        )
+        
+        # 응답 파싱
+        grouped = [seg.strip() for seg in response.split('|') if seg.strip()]
+        
+        return grouped if grouped else segments
+    
+    def generate_prompt(self, project_name: str, character_name: str, script: str) -> str:
+        """
+        캐릭터 + 오브젝트 기반 프롬프트 생성
+        Usage: $프롬프트화 @프로젝트 @캐릭터 [텍스트]
+        """
+        self.set_project(project_name)
+        
+        character = self.current_project["characters"].get(character_name.replace("@", ""))
+        
+        if not character:
+            return f"⚠️ @{character_name} 캐릭터를 찾을 수 없습니다. (프로젝트: @{self.current_project['name']})"
+        
+        if not self.use_llm:
+            return "⚠️ LLM 클라이언트가 없습니다."
+        
+        char_name = character.get("name", "Unknown")
+        
+        # 분절 나누기
+        segments = self.split_into_segments(script)
+        
+        if not segments:
+            return "⚠️ 분절할 내용이 없습니다."
+        
+        # 오브젝트 라이브러리 구성
+        objects_library = ""
+        if self.current_project["objects"]:
+            objects_library = "\n\n[Available Objects - Use ONLY if relevant]:\n"
+            for obj_name, obj_data in self.current_project["objects"].items():
+                desc = obj_data.get("description", "")
+                objects_library += f"- @{obj_name}: {desc}\n"
+            objects_library += "\nNote: Only use objects that naturally fit. Do not force objects into unrelated scenarios."
+
+        # LLM 시스템 프롬프트
+        system_prompt = f"""You are a video prompt expert for animated character-based financial/tech content.
+
+Create detailed video prompts where character @{char_name} appears and explains each segment visually.
+
+Fixed Visual Style (MANDATORY - NEVER CHANGE - REPEAT IN EVERY PROMPT):
+- StarCraft Remastered aesthetic: 2.5D isometric retro-futuristic style
+- Clean hard-surface modeling with panel lines and rivets
+- Metallic surfaces with high-contrast lighting
+- 3D animation with cel-shading technique
+- Stylized industrial/sci-fi aesthetic
+- Clean flat colors with subtle gradients
+- Dramatic lighting with clear shadows
+- Polished mechanical details
+- CRT screen effects with neon displays
+- Animated cinematic quality
+- 60-80 words per segment (MANDATORY - more detail is better)
+- No text/words in video (except on screens/displays)
+- Use available objects naturally when relevant
+- ALWAYS end with "StarCraft Remastered style, isometric view, metallic panels, dramatic lighting" keywords
+{objects_library}
+
+Camera Control (CRITICAL - FIXED ANGLE):
+- Camera angle: ALWAYS FIXED isometric view (45-degree overhead)
+- NEVER change camera angle
+- NO camera movements (no pan, no zoom, no rotation)
+- Camera stays completely still like security camera footage
+- Character moves WITHIN fixed frame
+- Think security camera / surveillance footage style - absolutely stable
+
+Character Movement Control (CRITICAL):
+- MUST include specific character movements and gestures
+- Character actively explains content through actions
+- Examples: pointing at holograms, gesturing to charts, walking within frame, interacting with objects, presenting data
+- Movement should match the content being explained
+- Character is the presenter/guide of the information
+- CAN mention @{char_name} multiple times in prompt for clarity
+
+Character Name Format (CRITICAL):
+- ALWAYS use EXACT character name as provided: @{char_name}
+- NEVER modify or transliterate the character name
+- Example: if character is "@파랑마린", output "@파랑마린" (not "@파랑마arin" or "@BlueMarine")
+
+Output Format:
+For each input segment, output ONE detailed prompt starting with character @{char_name}.
+IMPORTANT: Output in ENGLISH.
+MANDATORY: 60-80 words count (longer, more detailed).
+MANDATORY: End with "StarCraft Remastered style, isometric view, metallic panels, dramatic lighting".
+MANDATORY: Always mention "fixed isometric camera angle" in prompt.
+
+Example:
+Input Segment: "하이닉스가 HBM 물량을 독점 공급하고 있습니다"
+Output: "@빨강마린 with fixed isometric camera angle, walking toward holographic factory display, gesturing with right hand to production lines operating at full capacity, pointing at conveyor belts carrying HBM chips with left hand, @빨강마린 turns slightly to present exclusive supply data streams, sweeping both arms to highlight dominant production metrics, holographic charts floating around, tactical HUD overlay, polished chrome surfaces everywhere, metallic panel details with visible rivets, @빨강마린 makes emphatic gesture toward monopoly statistics, dramatic lighting with high contrast shadows, StarCraft Remastered style, isometric view, metallic panels, dramatic lighting"
+
+Input Segment: "이 HBM은 AI에 반드시 필요한 칩으로서"
+Output: "@빨강마린 presenting floating HBM chip hologram at eye level, fixed isometric camera angle maintained throughout, actively pointing with both hands at neural network connections radiating outward from chip, tracing data flow through crystalline memory channels with finger movements, @빨강마린 gestures enthusiastically while chip activates with energy burst, tactical HUD overlay displaying processing metrics, polished chrome surfaces reflecting light, metallic panel details with visible rivets and seams, dramatic lighting casting clear shadows, @빨강마린 makes circular gesture around chip to emphasize importance, StarCraft Remastered style, isometric view, metallic panels, dramatic lighting"
+
+Output ONLY the English prompt for each segment, no numbering or extra text."""
+        
+        # 각 분절별 프롬프트 생성
+        results = []
+        for i, segment in enumerate(segments, 1):
+            try:
+                response = self.call_llm(
+                    user_prompt=f"Segment {i}: {segment}",
+                    system=system_prompt,
+                    model=self.llm_model
+                )
+                results.append(response.strip())
+            except Exception as e:
+                results.append(f"⚠️ 분절 {i} 프롬프트 생성 실패: {e}")
+        
+        # 결과 포맷팅
+        output_lines = []
+        for i, (segment, prompt) in enumerate(zip(segments, results), 1):
+            output_lines.append(f"[분절 {i}]")
+            output_lines.append(f"원문: {segment}")
+            output_lines.append(f"프롬프트: {prompt}")
+            output_lines.append("")
+        
+        return "\n".join(output_lines)
+
+    def parse_command(self, text: str) -> Dict:
+        """
+        Discord 명령어 파싱
+        Returns: {"command": "...", "args": [...]}
+        """
+        text = text.strip()
+
+        # $캐릭터추가 @프로젝트 캐릭터명
+        if text.startswith("$캐릭터추가"):
+            match = re.match(r'\$캐릭터추가\s+@?(\S+)\s+@?(\S+)', text)
+            if match:
+                return {
+                    "command": "add_character",
+                    "project_name": match.group(1),
+                    "character_name": match.group(2)
+                }
+        
+        # $캐릭터삭제 @프로젝트 캐릭터명
+        elif text.startswith("$캐릭터삭제"):
+            match = re.match(r'\$캐릭터삭제\s+@?(\S+)\s+@?(\S+)', text)
+            if match:
+                return {
+                    "command": "delete_character",
+                    "project_name": match.group(1),
+                    "character_name": match.group(2)
+                }
+
+        # $오브젝트추가 @프로젝트 @오브젝트명 [설명]
+        elif text.startswith("$오브젝트추가"):
+            match = re.match(r'\$오브젝트추가\s+@?(\S+)\s+@?(\S+)\s+(.+)', text, re.DOTALL)
+            if match:
+                return {
+                    "command": "add_object",
+                    "project_name": match.group(1),
+                    "object_name": match.group(2),
+                    "description": match.group(3)
+                }
+        
+        # $오브젝트삭제 @프로젝트 오브젝트명
+        elif text.startswith("$오브젝트삭제"):
+            match = re.match(r'\$오브젝트삭제\s+@?(\S+)\s+@?(\S+)', text)
+            if match:
+                return {
+                    "command": "delete_object",
+                    "project_name": match.group(1),
+                    "object_name": match.group(2)
+                }
+
+        # $프롬프트화 @프로젝트 @캐릭터 대본
+        elif text.startswith("$프롬프트화"):
+            match = re.match(r'\$프롬프트화\s+@?(\S+)\s+@?(\S+)\s+(.+)', text, re.DOTALL)
+            if match:
+                return {
+                    "command": "generate_prompt",
+                    "project_name": match.group(1),
+                    "character_name": match.group(2),
+                    "script": match.group(3),
+                    "file_path": None
+                }
+            # 파일 경로만 있는 경우 (추후 Discord 첨부 파일 지원)
+            match = re.match(r'\$프롬프트화\s+@?(\S+)\s+@?(\S+)\s+\[파일:\s*(.+)\]', text)
+            if match:
+                return {
+                    "command": "generate_prompt",
+                    "project_name": match.group(1),
+                    "character_name": match.group(2),
+                    "script": "",
+                    "file_path": match.group(3)
+                }
+
+        # $캐릭터목록 @프로젝트
+        elif text.startswith("$캐릭터목록"):
+            match = re.match(r'\$캐릭터목록\s+@?(\S+)', text)
+            if match:
+                return {
+                    "command": "list_characters",
+                    "project_name": match.group(1)
+                }
+
+        # $오브젝트목록 @프로젝트
+        elif text.startswith("$오브젝트목록"):
+            match = re.match(r'\$오브젝트목록\s+@?(\S+)', text)
+            if match:
+                return {
+                    "command": "list_objects",
+                    "project_name": match.group(1)
+                }
+
+        return {"command": "unknown", "text": text}
+
+    def handle_command(self, text: str) -> str:
+        """명령어 처리 및 응답 반환"""
+        parsed = self.parse_command(text)
+
+        if parsed["command"] == "add_character":
+            return self.add_character(parsed["project_name"], parsed["character_name"])
+        
+        elif parsed["command"] == "delete_character":
+            return self.delete_character(parsed["project_name"], parsed["character_name"])
+
+        elif parsed["command"] == "add_object":
+            return self.add_object(
+                parsed["project_name"],
+                parsed["object_name"],
+                parsed["description"]
+            )
+        
+        elif parsed["command"] == "delete_object":
+            return self.delete_object(parsed["project_name"], parsed["object_name"])
+
+        elif parsed["command"] == "generate_prompt":
+            script = parsed["script"]
+            file_path = parsed.get("file_path")
+            
+            # 파일에서 읽기
+            if file_path:
+                try:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        script = f.read()
+                except Exception as e:
+                    return f"⚠️ 파일 읽기 실패: {e}"
+
+            return self.generate_prompt(
+                parsed["project_name"],
+                parsed["character_name"],
+                script
+            )
+
+        elif parsed["command"] == "list_characters":
+            self.set_project(parsed["project_name"])
+            if not self.current_project["characters"]:
+                return f"📝 등록된 캐릭터가 없습니다. (프로젝트: @{self.current_project['name']})"
+
+            lines = [f"📝 **등록된 캐릭터 목록** (프로젝트: @{self.current_project['name']})\n"]
+            for name, char in self.current_project["characters"].items():
+                lines.append(f"- @{name}")
+
+            return "\n".join(lines)
+
+        elif parsed["command"] == "list_objects":
+            self.set_project(parsed["project_name"])
+            if not self.current_project["objects"]:
+                return f"📦 등록된 오브젝트가 없습니다. (프로젝트: @{self.current_project['name']})"
+
+            lines = [f"📦 **등록된 오브젝트 목록** (프로젝트: @{self.current_project['name']})\n"]
+            for name, obj in self.current_project["objects"].items():
+                desc = obj.get("description", "")
+                lines.append(f"- @{name}: {desc}")
+
+            return "\n".join(lines)
+
+        else:
+            return "⚠️ 알 수 없는 명령어입니다.\n사용 가능한 명령어:\n- $캐릭터추가 @프로젝트 캐릭터명\n- $캐릭터삭제 @프로젝트 캐릭터명\n- $오브젝트추가 @프로젝트 @오브젝트명 [설명]\n- $오브젝트삭제 @프로젝트 오브젝트명\n- $프롬프트화 @프로젝트 @캐릭터 [텍스트]\n- $캐릭터목록 @프로젝트\n- $오브젝트목록 @프로젝트"
+
+
+if __name__ == "__main__":
+    # 테스트
+    generator = CharacterVideoPromptGenerator()
+
+    print("=== 캐릭터 + 오브젝트 기반 프롬프트 생성기 테스트 ===\n")
+
+    # 1. 캐릭터 목록
+    print(generator.handle_command("$캐릭터목록"))
+    print()
+
+    # 2. 오브젝트 추가
+    print(generator.handle_command("$오브젝트추가 @팩토리 대규모 반도체 생산 공장, 컨베이어 벨트와 로봇 암이 있는 첨단 제조 시설"))
+    print()
+
+    # 3. 오브젝트 목록
+    print(generator.handle_command("$오브젝트목록"))
+    print()
+
+    # 4. 분절 기반 프롬프트 생성 테스트
+    test_script = """이 HBM은 AI에 반드시 필요한 칩으로서, 높은 대역폭과 빠른 처리 속도를 제공합니다.
+
+하이닉스가 HBM 물량을 독점 공급하고 있습니다.
+
+시장 점유율이 급격히 확대되고 있으며, 향후 성장 가능성이 매우 큽니다."""
+
+    test_command = f"$프롬프트화 @파랑마린 {test_script}"
+    print(f"명령어: {test_command}")
+    result = generator.handle_command(test_command)
+    print(f"결과:\n{result}")
+    print()

@@ -1,0 +1,63 @@
+# YouTube Addon Configuration
+
+channel:
+  name: "프로젝트 오버마인드"
+  concept: "초월체가 관리하는 투자 정보 채널"
+  role: "부관" # Hivemind
+  audience: "사령관" # Commanders
+
+tts:
+  provider: "typecast"  # typecast, google, amazon
+  typecast:
+    api_key: "${TYPECAST_API_KEY}"  # 환경변수에서 로드
+    actor_id: "${TYPECAST_ACTOR_ID}"  # 기본 성우 ID
+    model_version: "latest"
+    default_emotion: "neutral"  # neutral, happy, sad, angry, etc.
+    audio_format: "mp3"  # mp3, wav
+    hd_quality: true  # 44.1kHz (true) or 16kHz (false)
+    default_speed: 1.0  # 0.5~2.0
+    default_volume: 100  # 0~200
+  output:
+    dir: "./output/tts/"  # TTS 파일 저장 경로
+    filename_template: "{timestamp}_{title}.mp3"
+
+content:
+  types:
+    - name: thesis
+      duration: "10-15분"
+      description: "심층 분석"
+    - name: insight
+      duration: "5-8분"
+      description: "시장 분석"
+    - name: value_chain
+      duration: "8-12분"
+      description: "산업 분석"
+    - name: breaking_news
+      duration: "3-5분"
+      description: "속보"
+    - name: stock_report
+      duration: "7-10분"
+      description: "기업 분석"
+
+signature:
+  intro: "부관입니다. 초월체로부터 {topic} 정보가 도착했습니다."
+  outro: "사령관님, 다음 보고까지 건승하십시오."
+  bgm: "SF/우주 느낌 앰비언트"
+
+upload:
+  schedule:
+    - day: "월요일"
+      content: "이번 주 테시스"
+    - day: "목요일"
+      content: "시황 인사이트"
+    - day: "비정기"
+      content: "긴급 속보"
+
+paths:
+  templates: "./templates/"
+  output: "./output/"
+  thumbnails: "./thumbnails/"
+
+database:
+  thesis_reports: "../../../db/thesis_reports/"
+  insights: "../../../db/insights/"

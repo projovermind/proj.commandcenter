@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-09",
+  "topics_generated": 14,
+  "youtube_scored": 0,
+  "discord_sent": false,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-09)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 관세전쟁 격화, 美 리쇼어링 수혜주 급부상 ⚔️3 🔍3 `G:0 N:0`\n2. 바이오 FDA 승인 러시, 제약주 모멘텀 폭발 ⚔️3 🔍3 `G:0 N:0`\n3. GLP-1 비만치료제 시장 폭발, 누가 웃고 누가 우나 ⚔️3 🔍3 `G:0 N:0`\n4. 방산·지정학 리스크 고조, 방위산업 슈퍼사이클 ⚔️3 🔍3 `G:0 N:0`\n5. HBM·AI 서버 수요 폭증, 반도체 실적 턴어라운드 ⚔️3 🔍3 `G:0 N:0`\n\n**🇰🇷 국내 수혜종목 TOP**\n1. SK하이닉스, HBM 독주 체제…반도체 섹터 +25.9% 주도 ⚔️3 🔍3 `G:0 N:0`\n2. 한화오션·HD현대중공업, 조선 슈퍼사이클 수주잔고 사상 최대 ⚔️3 🔍3 `G:0 N:0`\n3. 삼성바이오로직스, 글로벌 CDMO 수요 증가 최대 수혜 ⚔️3 🔍3 `G:0 N:0`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. LMT, STRONG_BUY + 배당 2% + 방산 섹터 스코어 1위 삼박자 ⚔️3 🔍3 `G:0 N:0`\n2. MSFT, Azure AI 통합 가속…어닝알파 + 옵션 스마트머니 포착 ⚔️3 🔍3 `G:0 N:0`\n3. AMGN, 비만치료제 MariTide + FDA 승인 랠리 수혜 동시 겨냥 ⚔️3 🔍3 `G:0 N:0`\n4. CVX, 배당 3.8% 고배당 + 에너지 섹터 8.5% 급등 조합 ⚔️3 🔍3 `G:0 N:0`\n\n**🔄 역발상**\n1. AAPL 매도 신호, 공급망 리스크가 프리미엄 밸류에이션 잡아먹는다 ⚔️3 🔍3 `G:0 N:0`\n2. AMD, 테시스 수익 20.8% 챙겼는데 지금은 왜 매도 신호인가 ⚔️3 🔍3 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "관세전쟁 격화, 美 리쇼어링 수혜주 급부상",
+        "query": "관세 수혜주 미국",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "바이오 FDA 승인 러시, 제약주 모멘텀 폭발",
+        "query": "FDA 승인 바이오 수혜주",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "GLP-1 비만치료제 시장 폭발, 누가 웃고 누가 우나",
+        "query": "GLP-1 비만치료제 수혜주",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "방산·지정학 리스크 고조, 방위산업 슈퍼사이클",
+        "query": "방산주 지정학 수혜",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "HBM·AI 서버 수요 폭증, 반도체 실적 턴어라운드",
+        "query": "HBM 반도체 수혜주",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "SK하이닉스, HBM 독주 체제…반도체 섹터 +25.9% 주도",
+        "query": "SK하이닉스 HBM 주가",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "한화오션·HD현대중공업, 조선 슈퍼사이클 수주잔고 사상 최대",
+        "query": "조선주 수주 주가 전망",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "삼성바이오로직스, 글로벌 CDMO 수요 증가 최대 수혜",
+        "query": "삼성바이오로직스 CDMO 전망",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "LMT, STRONG_BUY + 배당 2% + 방산 섹터 스코어 1위 삼박자",
+        "query": "LMT 록히드마틴 주가",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "MSFT, Azure AI 통합 가속…어닝알파 + 옵션 스마트머니 포착",
+        "query": "MSFT 마이크로소프트 Azure AI",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AMGN, 비만치료제 MariTide + FDA 승인 랠리 수혜 동시 겨냥",
+        "query": "AMGN 암젠 비만치료제",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "CVX, 배당 3.8% 고배당 + 에너지 섹터 8.5% 급등 조합",
+        "query": "CVX 쉐브론 배당 에너지",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "AAPL 매도 신호, 공급망 리스크가 프리미엄 밸류에이션 잡아먹는다",
+        "query": "애플 주가 하락 리스크",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AMD, 테시스 수익 20.8% 챙겼는데 지금은 왜 매도 신호인가",
+        "query": "AMD 주가 매도 이유",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 0,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

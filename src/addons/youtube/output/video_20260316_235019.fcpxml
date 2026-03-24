@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.11">
+    <resources>
+        <format id="r0" name="FFVideoFormat1080p30" frameDuration="1/30s" width="1920" height="1080" />
+    </resources>
+    <library>
+        <event name="video_20260316_235019">
+            <project name="video_20260316_235019">
+                <sequence format="r0" duration="10s" tcStart="0s" tcFormat="NDF">
+                    <spine>
+                        <gap offset="0s" duration="5s" name="빈_01" />
+                        <gap offset="5s" duration="5s" name="빈_02" />
+                    </spine>
+                </sequence>
+            </project>
+        </event>
+    </library>
+</fcpxml>

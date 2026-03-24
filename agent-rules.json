@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "created": "2026-03-24",
+  "updated": "2026-03-24",
+  "description": "커맨드센터 Discord 에이전트 역할 정의",
+  "project": "CommandCenter",
+  "note": "CommandCenter는 Discord 에이전트가 없고 Python 모듈만. Overmind의 llm_client.py를 통해 LLM 호출.",
+  "modules": {
+    "script_generator": {
+      "name": "📝 대본 생성기",
+      "role": "유튜브 대본 생성",
+      "description": "금융 리포트 → 유튜브 대본 변환. 6문단 구조, 스타크래프트 콘셉트, 창의적 라이팅.",
+      "file": "addons/youtube/script_generator.py",
+      "model": "claude-opus-4-6",
+      "model_note": "창의적 라이팅 — Opus 필요"
+    },
+    "character_video_prompt_generator": {
+      "name": "🎭 캐릭터 프롬프트 생성기",
+      "role": "캐릭터 기반 영상 프롬프트 생성",
+      "description": "캐릭터 DB 기반 프롬프트 생성. 키워드 추출, 템플릿 조합, 고유명사 치환.",
+      "file": "addons/youtube/character_video_prompt_generator.py",
+      "model": "glm-5",
+      "model_note": "템플릿 기반 — GLM-5 충분"
+    },
+    "video_prompt_generator": {
+      "name": "🎬 영상 프롬프트 생성기",
+      "role": "키워드 기반 영상 프롬프트",
+      "description": "대본 키워드 → 영상 프롬프트 변환. 40+ 금융 패턴 매칭.",
+      "file": "addons/youtube/video_prompt_generator.py",
+      "model": "glm-5",
+      "model_note": "패턴 매칭 — GLM-5 충분"
+    },
+    "kling_prompt_generator": {
+      "name": "🎬 클링 프롬프트 생성기",
+      "role": "Kling AI 영상 프롬프트",
+      "description": "카테고리별 StarCraft 스타일 프롬프트 생성.",
+      "file": "addons/kling_video/prompt_generator.py",
+      "model": "glm-5",
+      "model_note": "카테고리 분류 — GLM-5 충분"
+    },
+    "linebreak_agent": {
+      "name": "📄 줄바꿈 에이전트",
+      "role": "유튜브 자막용 줄바꿈",
+      "description": "20자 이하 단위 분할. 의미 단위 줄바꿈.",
+      "file": "addons/youtube/llm_linebreak_agent.py",
+      "model": "glm-5",
+      "model_note": "단순 분할 — GLM-5 충분"
+    }
+  }
+}

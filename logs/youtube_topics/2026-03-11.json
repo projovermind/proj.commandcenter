@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-11",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-11)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 관세전쟁 격화, 수혜주는? ⚔️4 🔍1 `G:0 N:7`\n   → LMT - 리쇼어링, GE - 국내생산\n2. 반도체 수출 급증, 누가 웃나 ⚔️3 🔍1 `G:0 N:0`\n   → SK하이닉스 - HBM, 삼성전자 - 파운드리\n3. 바이오 신약 승인 러시 ⚔️3 🔍1 `G:0 N:0`\n   → 셀트리온 - 바이오시밀러, 삼성바이오 - CMO\n4. 금리 동결 장기화 시나리오 ⚔️5 🔍1 `G:0 N:1`\n   → 은행주 - NIM 유지, 리츠 - 자산가치\n5. 에너지 가격 상승 수혜 ⚔️4 🔍1 `G:0 N:10`\n   → XOM - 배당, CVX - 고배당\n\n**🇰🇷 국내 수혜종목 TOP**\n1. SK하이닉스, HBM 독주의 끝은? ⚔️2 🔍2 `G:0 N:10`\n2. 삼성전자 반등 신호 ⚔️2 🔍2 `G:0 N:10`\n3. 현대중공업, 조선 호황 수혜 ⚔️2 🔍2 `G:0 N:10`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. LMT, 방산 STRONG_BUY ⚔️4 🔍1 `G:0 N:1`\n2. MSFT, AI 클라우드 성장 ⚔️3 🔍1 `G:0 N:10`\n3. NVIDIA 저평가 구간? ⚔️2 🔍1 `G:0 N:4`\n4. XOM 고배당 매력 ⚔️1 🔍2 `G:0 N:3`\n\n**🔄 역발상**\n1. AMD 매도 신호, 반도체인데 왜? ⚔️3 🔍1 `G:0 N:1`\n2. 구글 매도, 클라우드 3위의 위기 ⚔️2 🔍1 `G:0 N:2`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "관세전쟁 격화, 수혜주는?",
+        "query": "관세 수혜주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 16507,
+        "google_trend": 0,
+        "naver_suggest": 7
+      },
+      {
+        "title": "반도체 수출 급증, 누가 웃나",
+        "query": "반도체 수출 수혜주",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 155540,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "바이오 신약 승인 러시",
+        "query": "바이오 신약 수혜주",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 108630,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "금리 동결 장기화 시나리오",
+        "query": "금리 동결 수혜주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 554,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "에너지 가격 상승 수혜",
+        "query": "에너지 관련주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 10957,
+        "google_trend": 0,
+        "naver_suggest": 10
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "SK하이닉스, HBM 독주의 끝은?",
+        "query": "SK하이닉스 HBM",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 638098,
+        "google_trend": 0,
+        "naver_suggest": 10
+      },
+      {
+        "title": "삼성전자 반등 신호",
+        "query": "삼성전자 주가 전망",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 652096,
+        "google_trend": 0,
+        "naver_suggest": 10
+      },
+      {
+        "title": "현대중공업, 조선 호황 수혜",
+        "query": "현대중공업 주가",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 623930,
+        "google_trend": 0,
+        "naver_suggest": 10
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "LMT, 방산 STRONG_BUY",
+        "query": "LMT 주가",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 39820,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "MSFT, AI 클라우드 성장",
+        "query": "마이크로소프트 주가",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 192719,
+        "google_trend": 0,
+        "naver_suggest": 10
+      },
+      {
+        "title": "NVIDIA 저평가 구간?",
+        "query": "엔비디아 주가 전망",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 993035,
+        "google_trend": 0,
+        "naver_suggest": 4
+      },
+      {
+        "title": "XOM 고배당 매력",
+        "query": "XOM 배당",
+        "competition": 1,
+        "volume": 2,
+        "yt_estimated": 3969712,
+        "google_trend": 0,
+        "naver_suggest": 3
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "AMD 매도 신호, 반도체인데 왜?",
+        "query": "AMD 주가 하락",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 154929,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "구글 매도, 클라우드 3위의 위기",
+        "query": "구글 주가 전망",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 708150,
+        "google_trend": 0,
+        "naver_suggest": 2
+      }
+    ]
+  }
+}

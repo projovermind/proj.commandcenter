@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-19",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-19)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 유가 상승세 가속, 에너지주 고배당 수혜 ⚔️2 🔍1 `G:6 N:0`\n   → XOM - 배당 2.6%, 유가 상승 시 업스트림·다운스트림 실적 개선 + 이란전 공급 우려, CVX - 배당 3.6%, 퍼미안 분지 생산 기지 강점으로 고배당 주도\n2. 반도체 초강세 (+15.9%), AI 인프라 HBM 수혜 본격 ⚔️2 🔍1 `G:0 N:1`\n   → 삼성전자 - HBM 수요 폭증, AI 서버 납기 급증 + 클라우드 메모리 확보, SK하이닉스 - 메모리 업황 회복, HBM 차별화 제품으로 시장 점유율 확대\n3. 바이오 신약 임상 호재, FDA 승인 가속화 ⚔️3 🔍1 `G:0 N:0`\n   → AMGN - MariTide 비만치료제 + 바이오시밀러 포트폴리오, 배당 2.8%, REGN - Dupixent 블록버스터 + 면역항암제 파이프라인 다각화 (뉴스 강도 100%)\n4. 미중 관세 강화, 미국 제조업 리쇼어링 수혜 ⚔️5 🔍1 `G:0 N:0`\n   → LMT - 방산 수주 확대 + 미국 내 생산 기지 강점 (배당 2.1%), GOOG - 클라우드 AI 인프라 차별화, 관세 리스크 상대적 낮음\n5. 국내 플랫폼 광고 회복, AI 서비스 신성장 ⚔️1 🔍2 `G:26 N:1`\n   → 네이버 - 광고 매출 회복 모멘텀 + AI 검색·지도 신규 서비스 창출, 크래프톤 - 게임 신작 출시 + K-콘텐츠 글로벌 수출 호조\n\n**🇰🇷 국내 수혜종목 TOP**\n1. 삼성전자, HBM 초수요 + 반도체 선도주 입지 재확인 ⚔️2 🔍1 `G:0 N:0`\n2. SK하이닉스, 메모리 업황 회복 + AI 데이터센터 수혜 ⚔️2 🔍1 `G:0 N:1`\n3. 네이버, 광고수익 턴어라운드 + AI 플랫폼 신성장 ⚔️3 🔍2 `G:26 N:0`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. GOOG, AI 클라우드 어닝알파 + 매크로 중립 수혜 ⚔️4 🔍2 `G:37 N:0`\n2. XOM, 유가 상승 + 배당 2.6% 안정적 현금수익 ⚔️5 🔍1 `G:0 N:0`\n3. LMT, 관세 리쇼어링 + 방산 지정학 수혜 ⚔️5 🔍1 `G:0 N:0`\n4. AMGN, MariTide 비만치료제 + 배당 2.8% 매력 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. AMD, 반도체 강세 속 고 밸류에이션 경고 (P/E 75.2x) ⚔️5 🔍1 `G:0 N:0`\n2. 조선주 조용한 +11.1% 상승, 수주 호조 재평가 기회 ⚔️5 🔍1 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "유가 상승세 가속, 에너지주 고배당 수혜",
+        "query": "유가 상승 에너지주",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 811015,
+        "google_trend": 6,
+        "naver_suggest": 0
+      },
+      {
+        "title": "반도체 초강세 (+15.9%), AI 인프라 HBM 수혜 본격",
+        "query": "반도체 AI데이터센터",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 589440,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "바이오 신약 임상 호재, FDA 승인 가속화",
+        "query": "바이오주 신약 임상",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 72421,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "미중 관세 강화, 미국 제조업 리쇼어링 수혜",
+        "query": "관세 방산주 리쇼어링",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 529,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "국내 플랫폼 광고 회복, AI 서비스 신성장",
+        "query": "네이버 광고 수익",
+        "competition": 1,
+        "volume": 2,
+        "yt_estimated": 1366132,
+        "google_trend": 26,
+        "naver_suggest": 1
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "삼성전자, HBM 초수요 + 반도체 선도주 입지 재확인",
+        "query": "삼성전자 HBM 메모리",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 575649,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "SK하이닉스, 메모리 업황 회복 + AI 데이터센터 수혜",
+        "query": "SK하이닉스 반도체주가",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 958079,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "네이버, 광고수익 턴어라운드 + AI 플랫폼 신성장",
+        "query": "네이버 광고 회복세",
+        "competition": 3,
+        "volume": 2,
+        "yt_estimated": 197849,
+        "google_trend": 26,
+        "naver_suggest": 0
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "GOOG, AI 클라우드 어닝알파 + 매크로 중립 수혜",
+        "query": "구글 클라우드 AI주가",
+        "competition": 4,
+        "volume": 2,
+        "yt_estimated": 38558,
+        "google_trend": 37,
+        "naver_suggest": 0
+      },
+      {
+        "title": "XOM, 유가 상승 + 배당 2.6% 안정적 현금수익",
+        "query": "엑손모빌 에너지 배당",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 4374,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "LMT, 관세 리쇼어링 + 방산 지정학 수혜",
+        "query": "록히드마틴 방산주 투자",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 2233,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AMGN, MariTide 비만치료제 + 배당 2.8% 매력",
+        "query": "아머젠 신약 임상 승인",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3153,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "AMD, 반도체 강세 속 고 밸류에이션 경고 (P/E 75.2x)",
+        "query": "AMD 고평가 주의",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 4507,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "조선주 조용한 +11.1% 상승, 수주 호조 재평가 기회",
+        "query": "조선주 해운 수주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 5545,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-15",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-15)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 신약 파이프라인 폭발, 비만치료제·바이오시밀러 수혜 확대 ⚔️5 🔍1 `G:0 N:0`\n   → AMGN - MariTide 비만치료제 경쟁, 배당 2.7% 보유, REGN - Dupixent 블록버스터 + 면역항암제 파이프라인, GILD - HIV/HCV + CAR-T 항암 포트폴리오\n2. 미중 관세 전쟁, 미국 제조업 리쇼어링 본격화 ⚔️5 🔍1 `G:0 N:0`\n   → LMT - 방산·제조업 리쇼어링 직접 수혜, P/E 30.4x 저평가 + 배당 2.1%, GE - 미국 내 생산 강점, EV 충전 네트워크 확대\n3. AI 클라우드 경쟁 심화, 대형 인프라주 성장 가속 ⚔️5 🔍1 `G:17 N:0`\n   → MSFT - Azure AI 통합 성장, 어닝알파 신호 확인 (+0.02 부스트), GOOG - Google Cloud 3위, AI/ML 차별화 강화, AMZN - AWS 클라우드 1위 점유율 유지\n4. 유가 강세 지속, 에너지주 고배당 재평가 ⚔️3 🔍1 `G:8 N:0`\n   → CVX - 퍼미안 분지 핵심 생산, 3.7% 고배당, 오일 파이프라인 뉴스 주도 (XLE +6.9%), 에너지 섹터 강세 - US 에너지 리더, 일일 +6.9% 상승세\n5. 지정학 리스크 고조, 방산·국방주 방어 매력 부각 ⚔️5 🔍1 `G:0 N:0`\n   → LMT - 우크라이나·대만 지정학 리스크 수혜, 미국 방위산업 확대, 배당 2.1%, GE - 방위산업 포트폴리오 + EV 충전 인프라 이중 수혜\n\n**🇰🇷 국내 수혜종목 TOP**\n1. HD한국조선해양, LNG선 슈퍼사이클 본격화 (+16.8%) ⚔️4 🔍1 `G:0 N:0`\n2. 삼성바이오로직스, 글로벌 바이오시밀러·CDMO 호황 ⚔️5 🔍1 `G:0 N:0`\n3. 네이버, AI 서비스 신성장 + 광고 매출 회복 ⚔️2 🔍2 `G:20 N:0`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. MSFT, Azure AI 성장 + 어닝알파 신호 확인 ⚔️3 🔍3 `G:64 N:10`\n2. CVX, 유가 강세 + 3.7% 고배당 기회 ⚔️5 🔍1 `G:0 N:0`\n3. LMT, 관세·방산 이중 수혜 + P/E 저평가 ⚔️5 🔍1 `G:1 N:6`\n4. AMGN, 비만치료제 경쟁 속 배당 매력 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. 모두 AI에 집중할 때, 에너지 배당주 재평가 신호 ⚔️5 🔍1 `G:0 N:0`\n2. 반도체 약세(-0.124)에도 국내 조선 +16.8%, 섹터 로테이션 신호 포착 ⚔️5 🔍1 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "신약 파이프라인 폭발, 비만치료제·바이오시밀러 수혜 확대",
+        "query": "신약 파이프라인 수혜주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3245,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "미중 관세 전쟁, 미국 제조업 리쇼어링 본격화",
+        "query": "리쇼어링 산업재 종목",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1545,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "AI 클라우드 경쟁 심화, 대형 인프라주 성장 가속",
+        "query": "AI 클라우드 대형주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 2427,
+        "google_trend": 17,
+        "naver_suggest": 0
+      },
+      {
+        "title": "유가 강세 지속, 에너지주 고배당 재평가",
+        "query": "유가 상승 배당주",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 151110,
+        "google_trend": 8,
+        "naver_suggest": 0
+      },
+      {
+        "title": "지정학 리스크 고조, 방산·국방주 방어 매력 부각",
+        "query": "방산주 배당 투자",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 5105,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "HD한국조선해양, LNG선 슈퍼사이클 본격화 (+16.8%)",
+        "query": "조선주 LNG선 수주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 22651,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "삼성바이오로직스, 글로벌 바이오시밀러·CDMO 호황",
+        "query": "바이오시밀러 수출주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1090,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "네이버, AI 서비스 신성장 + 광고 매출 회복",
+        "query": "네이버 AI 플랫폼",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 542000,
+        "google_trend": 20,
+        "naver_suggest": 0
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "MSFT, Azure AI 성장 + 어닝알파 신호 확인",
+        "query": "마이크로소프트 주가",
+        "competition": 3,
+        "volume": 3,
+        "yt_estimated": 194319,
+        "google_trend": 64,
+        "naver_suggest": 10
+      },
+      {
+        "title": "CVX, 유가 강세 + 3.7% 고배당 기회",
+        "query": "쉐브론 배당주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3219,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "LMT, 관세·방산 이중 수혜 + P/E 저평가",
+        "query": "록히드마틴 주가",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 8068,
+        "google_trend": 1,
+        "naver_suggest": 6
+      },
+      {
+        "title": "AMGN, 비만치료제 경쟁 속 배당 매력",
+        "query": "암젠 신약 배당",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 482,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "모두 AI에 집중할 때, 에너지 배당주 재평가 신호",
+        "query": "에너지주 로테이션",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 5687,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "반도체 약세(-0.124)에도 국내 조선 +16.8%, 섹터 로테이션 신호 포착",
+        "query": "조선주 강세 사이클",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 2799,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

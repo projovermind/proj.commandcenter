@@ -1,0 +1,1144 @@
+#!/usr/bin/env python3
+"""
+Kling Video Generator Addon
+Discord 채널에서 대본을 입력받아 5초 영상 자동 생성
+
+Features:
+- 동기 처리: process_script() - 기존 순차 처리
+- 비동기 병렬 처리: process_script_parallel() - 모든 분절 동시 처리
+"""
+
+import sys
+from pathlib import Path
+
+# 프로젝트 루트를 sys.path에 추가
+project_root = Path(__file__).parent.parent.parent
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
+
+import time
+import jwt
+import json
+import urllib.request
+import os
+import re
+import sys
+import asyncio
+import aiohttp
+from typing import List, Dict, Optional
+
+# 프로젝트 루트 경로 추가
+sys.path.insert(0, "/Volumes/Core/Vault/💻 Projects/Project Overmind/src")
+
+# LLM import (선택적 - 실패해도 동작)
+try:
+    from utils.llm_client import call_llm, LLMModel
+    LLM_AVAILABLE = True
+except Exception as e:
+    print(f"⚠️ LLM 없이 규칙 기반만 사용합니다: {e}")
+    LLM_AVAILABLE = False
+    call_llm = None
+    LLMModel = None
+
+# Kling API 설정
+KLING_ACCESS_KEY = "AD3RKHhkC4dFmGtatEnfLybe3J8tTH9L"
+KLING_SECRET_KEY = "nKDd4bdndNpYJD3gHdPJ9QddTmaTHyEQ"
+KLING_BASE_URL = "https://api-singapore.klingai.com"
+
+# 카테고리 키워드
+CATEGORY_KEYWORDS = {
+    "STOCK": ["주가", "급등", "폭락", "하이닉스", "삼성전자", "애플", "테슬라", "PER", "PBR"],
+    "SECTOR": ["반도체", "AI", "금융", "헬스케어", "에너지", "전기차", "산업"],
+    "MACRO": ["GDP", "인플레이션", "금리", "실업률", "소비자신뢰", "경제성장"],
+    "GEOPOLITICS": ["전쟁", "무역전쟁", "제재", "선거", "국제관계", "분쟁"],
+    "REGULATION": ["반독점", "규제", "세금", "법안", "프라이버시", "소송"],
+    "SENTIMENT": ["공포", "탐욕", "버블", "크래시", "FOMO", "심리"],
+    "STRATEGY": ["밸류에이션", "기술적분석", "리스크", "분산투자", "타이밍"],
+    "COMMODITY": ["원유", "금", "곡물", "원자재", "가스", "구리"],
+    "CRYPTO": ["비트코인", "이더리움", "암호화폐", "코인", "블록체인"],
+    "REAL_ESTATE": ["주택", "오피스", "REITs", "부동산", "임대"]
+}
+
+class KlingVideoGenerator:
+    def __init__(self):
+        self.access_key = KLING_ACCESS_KEY
+        self.secret_key = KLING_SECRET_KEY
+        self.base_url = KLING_BASE_URL
+        
+        # 캐릭터 DB 로드
+        self.characters_db_path = "/Volumes/Core/Vault/💻 Projects/Project Overmind/db/video_characters.json"
+        self.characters = self._load_characters()
+    
+    def _load_characters(self) -> Dict:
+        """캐릭터 DB 로드"""
+        if os.path.exists(self.characters_db_path):
+            try:
+                with open(self.characters_db_path, 'r', encoding='utf-8') as f:
+                    return json.load(f)
+            except:
+                return {}
+        return {}
+    
+    def _save_characters(self):
+        """캐릭터 DB 저장"""
+        os.makedirs(os.path.dirname(self.characters_db_path), exist_ok=True)
+        with open(self.characters_db_path, 'w', encoding='utf-8') as f:
+            json.dump(self.characters, f, ensure_ascii=False, indent=2)
+    
+    def add_character(self, name: str, description: str = None, role: str = None) -> bool:
+        """캐릭터 추가"""
+        # 기본 템플릿
+        if not description:
+            # 이름에서 색상 추출 (빨강, 파랑, 초록 등)
+            color_map = {
+                "빨강": "crimson red",
+                "파랑": "azure blue",
+                "초록": "emerald green",
+                "노랑": "golden yellow",
+                "보라": "royal purple",
+                "검정": "obsidian black",
+                "흰색": "pearl white"
+            }
+            
+            color = None
+            for kr, en in color_map.items():
+                if kr in name:
+                    color = en
+                    break
+            
+            if not color:
+                color = "standard"
+            
+            # 마린인지 확인
+            if "마린" in name:
+                description = f"{color} Terran Marine in power armor with glowing visor"
+                role = "frontline combat unit"
+            else:
+                description = f"{color} character"
+                role = "generic character"
+        
+        self.characters[name] = {
+            "description": description,
+            "role": role,
+            "created_at": int(time.time())
+        }
+        
+        self._save_characters()
+        return True
+    
+    def encode_jwt_token(self):
+        """JWT 토큰 생성"""
+        headers = {"alg": "HS256", "typ": "JWT"}
+        payload = {
+            "iss": self.access_key,
+            "exp": int(time.time()) + 1800,
+            "nbf": int(time.time()) - 5
+        }
+        return jwt.encode(payload, self.secret_key, headers=headers)
+    
+    def classify_segment(self, text: str) -> List[str]:
+        """분절 분류"""
+        categories = []
+        for category, keywords in CATEGORY_KEYWORDS.items():
+            if any(kw in text for kw in keywords):
+                categories.append(category)
+        return categories if categories else ["GENERAL"]
+    
+    def extract_main_object(self, text: str, categories: List[str]) -> str:
+        """메인 오브젝트 추출 (캐릭터 DB 우선)"""
+        # 1. 캐릭터 DB 확인 (우선순위)
+        for char_name, char_data in self.characters.items():
+            if char_name in text:
+                return char_data.get("description", char_name)
+        
+        # 2. 종목
+        stocks = ["하이닉스", "삼성전자", "애플", "테슬라", "구글", "아마존"]
+        for stock in stocks:
+            if stock in text:
+                return f"{stock} headquarters"
+        
+        # 3. 제품/지표
+        if "HBM" in text or "메모리" in text:
+            return "HBM memory module"
+        if "인플레이션" in text or "금리" in text:
+            return "economic dashboard"
+        if "전쟁" in text:
+            return "world conflict map"
+        if "규제" in text:
+            return "regulatory building"
+        
+        # 4. 기본
+        if "STOCK" in categories:
+            return "stock market headquarters"
+        return "financial scene"
+    
+    def analyze_emotion(self, text: str) -> str:
+        """감정 분석 (강화된 키워드)"""
+        # 상승/긍정 (확장)
+        positive_words = [
+            "급등", "상승", "폭등", "최고", "성공", "독점", "우위",
+            "미친 듯이", "폭발", "기록", "달성", "승리", "호재",
+            "상승세", "급증", "확대", "성장", "개선", "회복"
+        ]
+        
+        # 하락/부정 (확장)
+        negative_words = [
+            "폭락", "하락", "위기", "실패", "부족", "위험",
+            "급락", "충격", "타격", "손실", "악화", "우려",
+            "하락세", "감소", "축소", "둔화", "압박", "폭락"
+        ]
+        
+        # 텍스트 정규화
+        text_lower = text.lower()
+        
+        # 상승 키워드 확인
+        if any(word in text for word in positive_words):
+            return "celebration"
+        
+        # 하락 키워드 확인
+        if any(word in text for word in negative_words):
+            return "warning"
+        
+        return "neutral"
+    
+    def select_view_type(self, categories: List[str], emotion: str) -> str:
+        """상황에 따른 뷰 타입 선택 (전투/미네랄 제거)"""
+        # 기지 밖 (천장 뷰) - 확장, 성장, 데이터
+        outdoor_keywords = ["STOCK", "SECTOR", "GEOPOLITICS", "COMMODITY", "CRYPTO"]
+        
+        # 기지 뷰 (실내) - 내부 시설, 전략, 규제
+        indoor_keywords = ["MACRO", "REGULATION", "STRATEGY", "SENTIMENT"]
+        
+        # 카테고리 확인
+        if any(cat in outdoor_keywords for cat in categories):
+            if emotion == "celebration":
+                return "Terran prosperous expansion zone with golden lights"
+            elif emotion == "warning":
+                return "Terran strategic outpost on high alert"
+            else:
+                return "Terran data monitoring facility exterior"
+        
+        elif any(cat in indoor_keywords for cat in categories):
+            if emotion == "celebration":
+                return "Terran command center celebration mode"
+            elif emotion == "warning":
+                return "Terran war room alert status"
+            else:
+                return "Terran tactical facility"
+        
+        # 기본값 (균형)
+        return "Terran base facility"
+    
+    def create_prompt_with_llm(self, segment: str) -> str:
+        """GLM-5로 프롬프트 생성 (실패 시 규칙 기반 fallback)"""
+        try:
+            from utils.llm_client import call_llm, LLMModel
+            import json
+            
+            # 시스템 프롬프트
+            system_prompt = """당신은 스타크래프트 리마스터 화풍의 영상 프롬프트 전문가입니다.
+
+입력된 텍스트를 분석해서 적절한 스타크래프트 **테란 진영** 장면을 선택하세요.
+
+**기본 구조 (반드시 포함):**
+1. **화풍**: StarCraft Remastered gameplay screenshot
+2. **전경**: 텍스트 내용에 맞는 메인 오브젝트 (foreground)
+3. **배경**: 텍스트 내용에 맞는 데이터/시각화 (background)
+4. **감정**: 긍정/부정/정보성 (celebration/warning/info)
+5. **테란 배경**: Terran base facility view
+6. **카메라**: sharp isometric game camera
+7. **UI**: clean minimal game UI, no text or UI clutter
+8. **화풍 강조**: pure StarCraft gameplay aesthetic
+
+**동적 전경 생성 (상황에 맞게):**
+- **정치**: 정부 건물, 규제 시설, 행정 센터, 정책 관련 시설
+- **사회**: 민간 구조물, 인구 센터, 사회 시설, 커뮤니티
+- **경제**: 커맨드 센터, 경제 시설, 금융 센터, 시장 관련 건물
+- **기술**: 팩토리, 연구 시설, 기술 제품, 혁신 관련 시설
+- **기타**: 텍스트 내용에 맞는 적절한 테란 시설/유닛
+
+**동적 배경 생성 (상황에 맞게):**
+- **긍정적**: 상승 그래프, 성장 데이터, 번영 지표
+- **부정적**: 하락 그래프, 위기 데이터, 경고 지표
+- **정보성**: 안정적 데이터, 정보 흐름, 분석 차트
+- **기타**: 텍스트 내용에 맞는 적절한 데이터 시각화
+
+**감정 분류:**
+1. **긍정적** (성공, 성장, 혁신, 호조):
+   - celebration, meteoric rise, golden/green energy
+   - ❌ 전투/공격/미네랄 금지
+
+2. **부정적** (위기, 실패, 침체, 문제):
+   - warning, steep decline, red alert energy
+   - ❌ 전투/폭발 금지
+
+3. **정보성** (설명, 데이터, 분석):
+   - info, stable flow, blue data energy
+   - ❌ 전투/자원 채굴 금지
+
+**공통 규칙:**
+- **반드시 테란 진영 배경** (Protoss/Zerg 금지)
+- **상황에 맞는 전경/배경** (고정 템플릿 사용 금지)
+- **상세한 묘사** (foreground, background, trajectory)
+- **hero unit** 지정 (상황에 맞게)
+- 스타크래프트 리마스터 화풍 유지
+- 전투/공격/미네랄 채굴 장면 금지
+- 프롬프트는 영어로 150자 이내
+
+**출력 형식 (JSON):**
+{"emotion": "celebration|warning|info", "prompt": "StarCraft Remastered gameplay screenshot, [상황에 맞는 전경] in foreground, [상황에 맞는 배경] in background tactical display, [감정], Terran base facility view, clean minimal game UI, [hero unit] as hero unit, sharp isometric game camera, no text or UI clutter, pure StarCraft gameplay aesthetic"}"""
+
+            # GLM-5 호출
+            response = call_llm(
+                user_prompt=f"텍스트: {segment}\n\nJSON으로만 답변:",
+                system=system_prompt,
+                model=LLMModel.FAST  # 빠른 모델 사용
+            )
+            
+            # JSON 추출 (```json``` 블록 처리)
+            import re
+            json_match = re.search(r'\{[^}]+\}', response)
+            if json_match:
+                result = json.loads(json_match.group())
+                return result.get("prompt", self._create_prompt_fallback(segment))
+            else:
+                print(f"⚠️ JSON 파싱 실패: {response[:50]}")
+                return self._create_prompt_fallback(segment)
+            
+        except Exception as e:
+            print(f"⚠️ GLM-5 실패, 규칙 기반 사용: {e}")
+            return self._create_prompt_fallback(segment)
+
+    def _create_prompt_fallback(self, segment: str) -> str:
+        """규칙 기반 프롬프트 생성 (백업)"""
+        categories = self.classify_segment(segment)
+        main_object = self.extract_main_object(segment, categories)
+        emotion = self.analyze_emotion(segment)
+
+        # 기본 구조: StarCraft Remastered gameplay screenshot
+        base = "StarCraft Remastered gameplay screenshot"
+
+        # 전경: 메인 오브젝트 (foreground with 상세 묘사) - 정치/사회/경제/기술
+        object_details = {
+            # 기술
+            "HBM memory module": "massive HBM memory chip in foreground with pulsing emerald energy",
+            "AI chip": "advanced AI processor chip in foreground with holographic data",
+            "technology product": "Terran Factory producing advanced technology in foreground",
+            
+            # 경제
+            "economic dashboard": "strategic command display in foreground with holographic market data",
+            "stock market headquarters": "Terran Command Center in foreground with neon market lights",
+            "financial data": "economic data center in foreground with financial metrics",
+            
+            # 정치
+            "government building": "Terran government headquarters in foreground with authority symbols",
+            "regulatory building": "military headquarters in foreground with policy indicators",
+            "policy document": "Terran administrative center in foreground with regulation data",
+            
+            # 사회
+            "social trend": "Terran civilian center in foreground with population data",
+            "demographic data": "Terran city overview in foreground with social metrics",
+            "society": "Terran community center in foreground with social indicators"
+        }
+        foreground = object_details.get(main_object, f"{main_object} in foreground as absolute hero unit")
+
+        # 배경: 데이터/그래프 (background tactical display)
+        if emotion == "celebration":
+            background = "explosive vertical stock graph rocketing upward in background tactical display"
+            trajectory = "insane meteoric rise trajectory"
+        elif emotion == "warning":
+            background = "crashing downward stock graph in background alert display"
+            trajectory = "steep crisis decline trajectory"
+        else:
+            background = "stable horizontal data flow in background display"
+            trajectory = "informational trend lines"
+
+        # 테란 배경 + UI + 카메라
+        terran_base = "Terran base facility view"
+        ui = "clean minimal game UI"
+        hero = f"{main_object} as absolute hero unit"
+        camera = "sharp isometric game camera"
+        aesthetic = "pure StarCraft gameplay aesthetic"
+
+        # 조합 (base + foreground + background + trajectory + terran + ui + hero + camera + aesthetic)
+        prompt = f"{base}, {foreground}, {background}, {trajectory}, {terran_base}, {ui}, {hero}, {camera}, no text or UI clutter, {aesthetic}"
+        return prompt
+    
+    def create_video(self, prompt: str, duration: int = 5) -> str:
+        """영상 생성 요청"""
+        authorization = self.encode_jwt_token()
+        url = f"{self.base_url}/v1/videos/text2video"
+        
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {authorization}"
+        }
+        
+        data = {
+            "prompt": prompt,
+            "duration": duration,
+            "aspect_ratio": "16:9"
+        }
+        
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(data).encode('utf-8'),
+            headers=headers,
+            method='POST'
+        )
+        
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                result = json.loads(resp.read().decode('utf-8'))
+                if result.get('code') == 0:
+                    return result['data']['task_id']
+                else:
+                    print(f"❌ 영상 생성 실패: {result}")
+                    return None
+        except Exception as e:
+            print(f"❌ 요청 실패: {e}")
+            return None
+    
+    def check_status(self, task_id: str) -> Dict:
+        """영상 상태 확인"""
+        authorization = self.encode_jwt_token()
+        url = f"{self.base_url}/v1/videos/text2video/{task_id}"
+        
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {authorization}"
+        }
+        
+        req = urllib.request.Request(url, headers=headers, method='GET')
+        
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                result = json.loads(resp.read().decode('utf-8'))
+                return result['data']
+        except Exception as e:
+            print(f"❌ 상태 확인 실패: {e}")
+            return None
+    
+    def download_video(self, url: str, output_path: str) -> float:
+        """영상 다운로드"""
+        try:
+            urllib.request.urlretrieve(url, output_path)
+            return os.path.getsize(output_path) / (1024*1024)  # MB
+        except Exception as e:
+            print(f"❌ 다운로드 실패: {e}")
+            return 0
+    
+    def split_script(self, script: str, max_chars: int = 10000) -> List[str]:
+        """대본 분할 (문장 단위, 1문장 = 1분절, 절대 규칙)"""
+        # 규칙 기반만 사용 (LLM 비활성화)
+        return self._split_script_fallback(script, max_chars)
+    def _split_script_fallback(self, script: str, max_chars: int = 10000) -> List[str]:
+        """규칙 기반 분할 (줄바꿈 기준, 빈 줄 무시, 10자 미만은 다음 줄과 병합)"""
+        segments = []
+        pending_line = ""
+        
+        for line in script.split('\n'):
+            line = line.strip()
+            if not line:  # 빈 줄 무시
+                continue
+            
+            # 대기 중인 라인이 있으면 현재 라인과 병합
+            if pending_line:
+                line = pending_line + " " + line
+                pending_line = ""
+            
+            # 10자 미만이면 다음 라인과 병합하기 위해 대기
+            if len(line) < 10:
+                pending_line = line
+            else:
+                segments.append(line)
+        
+        # 마지막에 대기 중인 라인이 있으면 추가
+        if pending_line:
+            if segments:
+                segments[-1] += " " + pending_line
+            else:
+                segments.append(pending_line)
+        
+        return segments
+
+    def process_prompt_mode(self, script: str) -> str:
+        """프롬프트화 모드 처리 (분절 + 프롬프트 생성 + 파일 저장)"""
+        segments = self.split_script(script, max_chars=10000)  # 10000으로 변경 (사실상 제한 없음)
+        print(f"📝 {len(segments)}개 분절로 분할됨\n", flush=True)
+        
+        output_text = ""
+        for i, seg in enumerate(segments, 1):
+            # 프롬프트 생성
+            prompt = self.create_prompt_with_llm(seg)
+            output_text += f"{seg} [분절{i}: {prompt}] "
+        
+        # 파일로 저장
+        import tempfile
+        import os
+        
+        output_dir = "/Users/subinggrae/.openclaw/workspace"
+        os.makedirs(output_dir, exist_ok=True)
+        
+        timestamp = int(time.time())
+        filename = f"프롬프트포함대본_{timestamp}.txt"
+        filepath = os.path.join(output_dir, filename)
+        
+        with open(filepath, 'w', encoding='utf-8') as f:
+            f.write(output_text.strip())
+        
+        print(f"✅ 파일 저장 완료: {filename}", flush=True)
+        
+        return filepath
+    
+    def process_script(self, script: str, output_dir: str = "/tmp") -> List[Dict]:
+        """대본 처리 메인 로직"""
+        segments = self.split_script(script, max_chars=200)
+        results = []
+
+        print(f"📝 {len(segments)}개 분절로 분할됨\n")
+
+        for i, segment in enumerate(segments, 1):
+            print(f"[{i}/{len(segments)}] {segment[:40]}...")
+
+            # 프롬프트 생성 (LLM 기반, 실패 시 규칙 기반 폴백)
+            prompt = self.create_prompt_with_llm(segment)
+            print(f"  프롬프트: {prompt[:60]}...")
+
+            # 영상 생성
+            task_id = self.create_video(prompt)
+            if not task_id:
+                continue
+
+            print(f"  Task ID: {task_id}")
+
+            # 상태 대기
+            for attempt in range(30):
+                time.sleep(10)
+                status_data = self.check_status(task_id)
+                
+                if status_data and status_data['task_status'] == 'succeed':
+                    print(f"  ✅ 완료!")
+                    
+                    # 다운로드
+                    video_url = status_data['task_result']['videos'][0]['url']
+                    output_path = f"{output_dir}/kling_video_{i:02d}.mp4"
+                    file_size = self.download_video(video_url, output_path)
+                    
+                    print(f"  📥 {output_path} ({file_size:.2f} MB)")
+                    
+                    results.append({
+                        'index': i,
+                        'segment': segment,
+                        'prompt': prompt,
+                        'task_id': task_id,
+                        'file_path': output_path,
+                        'file_size': file_size
+                    })
+                    break
+                
+                elif status_data and status_data['task_status'] == 'failed':
+                    print(f"  ❌ 실패!")
+                    break
+        
+        return results
+    
+    # ============================================
+    # 비동기 병렬 처리 함수들 (새로 추가)
+    # ============================================
+    
+    async def _call_llm_async(self, user_prompt: str, system: str, model: str, max_tokens: int) -> str:
+        """비동기 LLM 호출 (별도 스레드에서 실행)"""
+        loop = asyncio.get_event_loop()
+        return await loop.run_in_executor(
+            None,
+            lambda: call_llm(user_prompt=user_prompt, system=system, model=model, max_tokens=max_tokens)
+        )
+    
+    async def create_prompt_with_llm_async(self, segment: str, semaphore: asyncio.Semaphore) -> str:
+        """비동기 프롬프트 생성 (세마포어로 동시성 제어)"""
+        async with semaphore:
+            system_prompt = """당신은 2D isometric game UI 스타일의 5초 영상 프롬프트 전문가입니다.
+
+규칙:
+1. StarCraft Remastered 게임 스타일 유지
+2. 텍스트나 숫자 없이 시각적 요소만 포함
+3. top-down view, isometric camera
+4. 전경(메인 오브젝트) + 후경(배경 요소) + 에너지(감정 표현) 구조
+5. 구체적이고 생생한 묘사
+6. 프롬프트만 출력 (설명 없이)"""
+
+            user_prompt = f"""다음 텍스트를 기반으로 2D isometric game UI 스타일의 5초 영상 프롬프트를 생성해주세요.
+
+텍스트: {segment}
+
+프롬프트:"""
+
+            try:
+                # 비동기 LLM 호출
+                response = await self._call_llm_async(
+                    user_prompt=user_prompt,
+                    system=system_prompt,
+                    model="glm-4.7-flash",
+                    max_tokens=2048
+                )
+
+                if not response or "Rate Limit" in response or len(response) < 20:
+                    print(f"⚠️ LLM 프롬프트 생성 실패, 규칙 기반으로 대체")
+                    return self._create_prompt_fallback(segment)
+
+                # 응답 정리
+                prompt = response.strip()
+                if prompt.startswith('"') and prompt.endswith('"'):
+                    prompt = prompt[1:-1]
+                if prompt.startswith("'") and prompt.endswith("'"):
+                    prompt = prompt[1:-1]
+
+                return prompt
+
+            except Exception as e:
+                print(f"❌ LLM 프롬프트 생성 실패: {e}")
+                return self._create_prompt_fallback(segment)
+    
+    async def create_video_async(self, prompt: str, semaphore: asyncio.Semaphore, session: aiohttp.ClientSession) -> Optional[str]:
+        """비동기 영상 생성 요청"""
+        async with semaphore:
+            authorization = self.encode_jwt_token()
+            url = f"{self.base_url}/v1/videos/text2video"
+            
+            headers = {
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {authorization}"
+            }
+            
+            data = {
+                "prompt": prompt,
+                "duration": 5,
+                "aspect_ratio": "16:9"
+            }
+            
+            try:
+                async with session.post(url, json=data, headers=headers, timeout=aiohttp.ClientTimeout(total=30)) as resp:
+                    result = await resp.json()
+                    if result.get('code') == 0:
+                        return result['data']['task_id']
+                    else:
+                        print(f"❌ 영상 생성 실패: {result}")
+                        return None
+            except asyncio.TimeoutError:
+                print(f"❌ 요청 타임아웃")
+                return None
+            except Exception as e:
+                print(f"❌ 요청 실패: {e}")
+                return None
+    
+    async def check_status_async(self, task_id: str, semaphore: asyncio.Semaphore, session: aiohttp.ClientSession) -> Optional[Dict]:
+        """비동기 상태 확인"""
+        async with semaphore:
+            authorization = self.encode_jwt_token()
+            url = f"{self.base_url}/v1/videos/text2video/{task_id}"
+            
+            headers = {
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {authorization}"
+            }
+            
+            try:
+                async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=10)) as resp:
+                    result = await resp.json()
+                    return result['data']
+            except Exception as e:
+                print(f"❌ 상태 확인 실패: {e}")
+                return None
+    
+    async def download_video_async(self, url: str, output_path: str, semaphore: asyncio.Semaphore, session: aiohttp.ClientSession) -> float:
+        """비동기 영상 다운로드"""
+        async with semaphore:
+            try:
+                async with session.get(url, timeout=aiohttp.ClientTimeout(total=120)) as resp:
+                    if resp.status == 200:
+                        content = await resp.read()
+                        with open(output_path, 'wb') as f:
+                            f.write(content)
+                        return len(content) / (1024*1024)  # MB
+                    else:
+                        print(f"❌ 다운로드 실패: HTTP {resp.status}")
+                        return 0
+            except Exception as e:
+                print(f"❌ 다운로드 실패: {e}")
+                return 0
+    
+    async def wait_for_completion_async(self, task_id: str, semaphore: asyncio.Semaphore, session: aiohttp.ClientSession, max_attempts: int = 30) -> Optional[str]:
+        """비동기 상태 대기"""
+        for attempt in range(max_attempts):
+            await asyncio.sleep(10)  # 10초 대기
+            
+            status_data = await self.check_status_async(task_id, semaphore, session)
+            
+            if status_data:
+                task_status = status_data.get('task_status')
+                
+                if task_status == 'succeed':
+                    return status_data['task_result']['videos'][0]['url']
+                elif task_status == 'failed':
+                    print(f"❌ Task {task_id} 실패!")
+                    return None
+        
+        print(f"⏱️ Task {task_id} 타임아웃")
+        return None
+    
+    async def generate_video_async(self, segment: str, index: int, semaphore: asyncio.Semaphore, session: aiohttp.ClientSession, output_dir: str, retry_count: int = 1) -> Optional[Dict]:
+        """
+        단일 분절 영상 생성 (비동기)
+        
+        Args:
+            segment: 분절 텍스트
+            index: 분절 인덱스
+            semaphore: 동시성 제어 세마포어
+            session: aiohttp 세션
+            output_dir: 출력 디렉토리
+            retry_count: 실패 시 재시도 횟수
+        
+        Returns:
+            성공 시 결과 딕셔너리, 실패 시 None
+        """
+        print(f"[{index}] 처리 시작: {segment[:40]}...")
+        
+        for attempt in range(retry_count + 1):
+            try:
+                # 1. 프롬프트 생성
+                prompt = await self.create_prompt_with_llm_async(segment, semaphore)
+                print(f"[{index}] 프롬프트 생성 완료: {prompt[:60]}...")
+                
+                # 2. 영상 생성 요청
+                task_id = await self.create_video_async(prompt, semaphore, session)
+                if not task_id:
+                    if attempt < retry_count:
+                        print(f"[{index}] 재시도 {attempt + 1}/{retry_count}...")
+                        await asyncio.sleep(2)
+                        continue
+                    return None
+                
+                print(f"[{index}] Task ID: {task_id}")
+                
+                # 3. 완료 대기
+                video_url = await self.wait_for_completion_async(task_id, semaphore, session)
+                if not video_url:
+                    if attempt < retry_count:
+                        print(f"[{index}] 재시도 {attempt + 1}/{retry_count}...")
+                        await asyncio.sleep(2)
+                        continue
+                    return None
+                
+                print(f"[{index}] ✅ 영상 생성 완료!")
+                
+                # 4. 다운로드
+                output_path = f"{output_dir}/kling_video_{index:02d}.mp4"
+                file_size = await self.download_video_async(video_url, output_path, semaphore, session)
+                
+                print(f"[{index}] 📥 {output_path} ({file_size:.2f} MB)")
+                
+                return {
+                    'index': index,
+                    'segment': segment,
+                    'prompt': prompt,
+                    'task_id': task_id,
+                    'file_path': output_path,
+                    'file_size': file_size
+                }
+                
+            except Exception as e:
+                print(f"[{index}] ❌ 에러: {e}")
+                if attempt < retry_count:
+                    print(f"[{index}] 재시도 {attempt + 1}/{retry_count}...")
+                    await asyncio.sleep(2)
+                    continue
+                return None
+        
+        return None
+    
+    async def process_script_parallel_async(self, script: str, output_dir: str = "/tmp", max_concurrent: int = 5, retry_count: int = 1) -> List[Dict]:
+        """
+        대본 병렬 처리 (비동기)
+        
+        Args:
+            script: 입력 대본
+            output_dir: 출력 디렉토리
+            max_concurrent: 최대 동시 요청 수 (기본 5)
+            retry_count: 실패 시 재시도 횟수 (기본 1)
+        
+        Returns:
+            성공한 결과 리스트
+        """
+        # 대본 분할 (기존 동기 함수 재사용)
+        segments = self.split_script(script, max_chars=35)
+        print(f"📝 {len(segments)}개 분절로 분할됨 (병렬 처리 시작)\n")
+        
+        # 동시성 제어 세마포어
+        semaphore = asyncio.Semaphore(max_concurrent)
+        
+        # aiohttp 세션 생성
+        async with aiohttp.ClientSession() as session:
+            # 모든 분절 동시 처리
+            tasks = [
+                self.generate_video_async(
+                    segment=seg,
+                    index=i,
+                    semaphore=semaphore,
+                    session=session,
+                    output_dir=output_dir,
+                    retry_count=retry_count
+                )
+                for i, seg in enumerate(segments, 1)
+            ]
+            
+            # 병렬 실행 (예외는 결과에 포함)
+            results = await asyncio.gather(*tasks, return_exceptions=True)
+        
+        # 성공한 결과만 필터링
+        successful_results = [
+            r for r in results
+            if r is not None and not isinstance(r, Exception)
+        ]
+        
+        # 실패한 분절 로깅
+        failed_count = len(results) - len(successful_results)
+        if failed_count > 0:
+            print(f"\n⚠️ {failed_count}개 분절 처리 실패")
+        
+        # 인덱스 순으로 정렬
+        successful_results.sort(key=lambda x: x['index'])
+        
+        return successful_results
+    
+    def extract_prompts(self, script: str) -> List[str]:
+        """프롬프트 포함 대본에서 프롬프트만 추출"""
+        import re
+        prompts = re.findall(r'\[분절\d+: ([^\]]+)\]', script)
+        return prompts
+    
+    def process_prompts_only(self, prompts: List[str], output_dir: str = "/tmp", max_concurrent: int = 3, discord_channel: str = None) -> List[Dict]:
+        """
+        프롬프트만 받아서 영상 생성 (LLM 호출 없음)
+        
+        Args:
+            prompts: 프롬프트 리스트
+            output_dir: 출력 디렉토리
+            max_concurrent: 최대 동시 요청 수
+            discord_channel: Discord 채널 ID
+        
+        Returns:
+            성공한 결과 리스트
+        """
+        async def process_all():
+            semaphore = asyncio.Semaphore(max_concurrent)
+            
+            async with aiohttp.ClientSession() as session:
+                tasks = [
+                    self._process_single_prompt(
+                        index=i,
+                        prompt=prompt,
+                        semaphore=semaphore,
+                        session=session,
+                        output_dir=output_dir,
+                        discord_channel=discord_channel
+                    )
+                    for i, prompt in enumerate(prompts, 1)
+                ]
+                return await asyncio.gather(*tasks, return_exceptions=True)
+        
+        results = asyncio.run(process_all())
+        
+        # 성공한 결과만 반환
+        return [r for r in results if r and isinstance(r, dict)]
+    
+    async def _process_single_prompt(self, index: int, prompt: str, semaphore: asyncio.Semaphore, session: aiohttp.ClientSession, output_dir: str, discord_channel: str = None) -> Dict:
+        """단일 프롬프트 처리"""
+        print(f"[{index}] 프롬프트: {prompt[:60]}...")
+        
+        try:
+            # 1. 영상 생성 요청
+            task_id = await self.create_video_async(prompt, semaphore, session)
+            if not task_id:
+                print(f"[{index}] ❌ 영상 생성 요청 실패")
+                return None
+            
+            print(f"[{index}] Task ID: {task_id}")
+            
+            # 2. 완료 대기
+            video_url = await self.wait_for_completion_async(task_id, semaphore, session)
+            if not video_url:
+                print(f"[{index}] ❌ 영상 생성 실패")
+                return None
+            
+            print(f"[{index}] ✅ 영상 생성 완료!")
+            
+            # 3. 다운로드
+            output_path = f"{output_dir}/kling_video_{index:02d}.mp4"
+            file_size = await self.download_video_async(video_url, output_path, semaphore, session)
+            
+            print(f"[{index}] 📥 {output_path} ({file_size:.2f} MB)")
+            
+            # 4. Discord로 즉시 전송
+            if discord_channel:
+                print(f"[{index}] 📤 Discord로 전송 중...")
+                output = {
+                    "status": "video_ready",
+                    "index": index,
+                    "file_path": output_path,
+                    "prompt": prompt[:50],
+                    "discord_channel": discord_channel
+                }
+                print(f"\n=== DISCORD_SEND ===")
+                print(json.dumps(output, ensure_ascii=False))
+            
+            return {
+                'index': index,
+                'prompt': prompt,
+                'task_id': task_id,
+                'file_path': output_path,
+                'file_size': file_size
+            }
+            
+        except Exception as e:
+            print(f"[{index}] ❌ 에러: {e}")
+            return None
+    
+    def process_prompted_script_parallel(self, script: str, output_dir: str = "/tmp", max_concurrent: int = 3, discord_channel: str = None) -> List[Dict]:
+        """
+        프롬프트 포함 대본 처리 (프롬프트 추출 → 바로 Kling API 호출)
+        
+        Args:
+            script: 프롬프트 포함 대본 ([분절N: 프롬프트] 형식)
+            output_dir: 출력 디렉토리
+            max_concurrent: 최대 동시 요청 수
+            discord_channel: Discord 채널 ID
+        
+        Returns:
+            성공한 결과 리스트
+        """
+        # 프롬프트 추출
+        prompts = self.extract_prompts(script)
+        print(f"📝 {len(prompts)}개 프롬프트 추출됨\n")
+        
+        # 병렬 처리 (기존 로직 재사용)
+        segments = [f"분절 {i+1}" for i in range(len(prompts))]
+        
+        return asyncio.run(
+            self.process_script_parallel_async(
+                script=script,
+                output_dir=output_dir,
+                max_concurrent=max_concurrent,
+                retry_count=1
+            )
+        )
+    
+    def process_script_parallel(self, script: str, output_dir: str = "/tmp", max_concurrent: int = 5, retry_count: int = 1) -> List[Dict]:
+        """
+        대본 병렬 처리 (동기 래퍼)
+        
+        사용법:
+            generator = KlingVideoGenerator()
+            results = generator.process_script_parallel(script, max_concurrent=5)
+        
+        Args:
+            script: 입력 대본
+            output_dir: 출력 디렉토리
+            max_concurrent: 최대 동시 요청 수 (기본 5)
+            retry_count: 실패 시 재시도 횟수 (기본 1)
+        
+        Returns:
+            성공한 결과 리스트
+        """
+        return asyncio.run(
+            self.process_script_parallel_async(
+                script=script,
+                output_dir=output_dir,
+                max_concurrent=max_concurrent,
+                retry_count=retry_count
+            )
+        )
+
+
+def main():
+    """테스트 실행"""
+    import argparse
+    import subprocess
+    import json
+
+    parser = argparse.ArgumentParser(description='Kling Video Generator')
+    parser.add_argument('--mode', choices=['prompt', 'video', 'sync', 'parallel'], default='prompt',
+                        help='처리 모드 (prompt=프롬프트화, video=영상생성, sync=순차, parallel=병렬)')
+    parser.add_argument('--max-concurrent', type=int, default=3,
+                        help='최대 동시 요청 수 (병렬 모드만)')
+    parser.add_argument('--script', type=str, default=None,
+                        help='대본 텍스트 (직접 입력)')
+    parser.add_argument('--discord-channel', type=str, default='1477360698043531316',
+                        help='Discord 채널 ID')
+    args = parser.parse_args()
+
+    generator = KlingVideoGenerator()
+
+    # 스크립트 소스 결정
+    if args.script:
+        script = args.script
+    else:
+        script = """
+        하이닉스가 미친 듯이 날뛰고 있습니다.
+        HBM은 AI 돌릴 때 반드시 필요한 메모리입니다.
+        하이닉스가 HBM 물량을 독점 공급하고 있습니다.
+        """
+    
+    # 캐릭터 추가 명령어 처리
+    if script.strip().startswith("$캐릭터추가"):
+        parts = script.strip().split(maxsplit=1)
+        if len(parts) >= 2:
+            char_name = parts[1].strip()
+            generator.add_character(char_name)
+            
+            char_data = generator.characters.get(char_name, {})
+            output = {
+                "status": "character_added",
+                "name": char_name,
+                "description": char_data.get("description", ""),
+                "role": char_data.get("role", ""),
+                "discord_channel": args.discord_channel
+            }
+            
+            print(f"✅ 캐릭터 추가 완료: {char_name}")
+            print(f"   설명: {char_data.get('description', '')}")
+            print(f"   역할: {char_data.get('role', '')}")
+            print(f"\n=== DISCORD_SEND ===")
+            print(json.dumps(output, ensure_ascii=False))
+            return
+        else:
+            print("❌ 사용법: $캐릭터추가 [캐릭터이름]")
+            return
+
+    print(f"🚀 모드: {args.mode.upper()}")
+    print(f"📝 대본 길이: {len(script)}자")
+    print()
+
+    # 모드별 처리
+    if args.mode == 'prompt':
+        # 1단계: 프롬프트화 (분절 + 프롬프트 생성)
+        segments = generator.split_script(script, max_chars=10000)
+        print(f"📝 {len(segments)}개 분절로 분할됨\n")
+
+        output_text = ""
+        for i, seg in enumerate(segments, 1):
+            # 프롬프트 생성
+            prompt = generator.create_prompt_with_llm(seg)
+            output_text += f"{seg} [분절{i}: {prompt}]\n\n"
+
+        # 파일로 저장
+        output_dir = "/Users/subinggrae/.openclaw/workspace"
+        os.makedirs(output_dir, exist_ok=True)
+        
+        timestamp = int(time.time())
+        filename = f"프롬프트포함대본_{timestamp}.txt"
+        filepath = os.path.join(output_dir, filename)
+        
+        with open(filepath, 'w', encoding='utf-8') as f:
+            f.write(output_text.strip())
+        
+        print(f"✅ 파일 저장 완료: {filename}", flush=True)
+        print("\n=== 프롬프트 포함 대본 ===")
+        print(output_text.strip())
+        
+        # OpenClaw가 읽을 수 있도록 JSON 출력
+        output = {
+            "status": "prompt_ready",
+            "file_path": filepath,
+            "segment_count": len(segments),
+            "discord_channel": args.discord_channel
+        }
+        print(f"\n=== DISCORD_SEND ===")
+        print(json.dumps(output, ensure_ascii=False))
+
+    elif args.mode == 'video':
+        # 2단계: 영상 생성 (프롬프트 포함 대본 → 영상) + 즉시 Discord 전송
+        print(f"💬 Discord 채널: {args.discord_channel}")
+        print(f"⚙️  최대 동시 요청: {args.max_concurrent}")
+        print()
+
+        # 프롬프트 추출
+        prompts = generator.extract_prompts(script)
+        print(f"📝 {len(prompts)}개 프롬프트 추출 완료\n")
+
+        # 프롬프트만으로 영상 생성
+        results = generator.process_prompts_only(
+            prompts=prompts,
+            output_dir="/tmp",
+            max_concurrent=args.max_concurrent,
+            discord_channel=args.discord_channel
+        )
+
+        # 각 영상 완성 시 Discord로 전송
+        for r in results:
+            if r and isinstance(r, dict) and r.get('file_path') and os.path.exists(r['file_path']):
+                print(f"\n📤 Discord로 전송 중: 분절 {r['index']}")
+
+                # JSON 출력 (OpenClaw가 읽을 수 있도록)
+                output = {
+                    "status": "video_ready",
+                    "index": r['index'],
+                    "file_path": r['file_path'],
+                    "segment": r.get('segment', '')[:50],
+                    "discord_channel": args.discord_channel
+                }
+                print(f"\n=== DISCORD_SEND ===")
+                print(json.dumps(output, ensure_ascii=False))
+
+        print(f"\n🎉 {len([r for r in results if r and isinstance(r, dict)])}개 영상 생성 완료!")
+
+    elif args.mode == 'sync':
+        # 기존 순차 처리
+        print(f"⚙️  최대 동시 요청: {args.max_concurrent}")
+        print(f"💬 Discord 채널: {args.discord_channel}")
+        print()
+
+        results = generator.process_script(script, output_dir="/tmp")
+
+        for r in results:
+            if r.get('file_path') and os.path.exists(r['file_path']):
+                print(f"\n📤 Discord로 전송 중: 분절 {r['index']}")
+
+                output = {
+                    "status": "video_ready",
+                    "index": r['index'],
+                    "file_path": r['file_path'],
+                    "segment": r.get('segment', '')[:50],
+                    "discord_channel": args.discord_channel
+                }
+                print(f"\n=== DISCORD_SEND ===")
+                print(json.dumps(output, ensure_ascii=False))
+
+        print(f"\n🎉 {len(results)}개 영상 생성 완료!")
+
+    elif args.mode == 'parallel':
+        # 기존 병렬 처리
+        print(f"⚙️  최대 동시 요청: {args.max_concurrent}")
+        print(f"💬 Discord 채널: {args.discord_channel}")
+        print()
+
+        results = generator.process_script_parallel(script, output_dir="/tmp", max_concurrent=args.max_concurrent)
+
+        for r in results:
+            if r.get('file_path') and os.path.exists(r['file_path']):
+                print(f"\n📤 Discord로 전송 중: 분절 {r['index']}")
+
+                output = {
+                    "status": "video_ready",
+                    "index": r['index'],
+                    "file_path": r['file_path'],
+                    "segment": r.get('segment', '')[:50],
+                    "discord_channel": args.discord_channel
+                }
+                print(f"\n=== DISCORD_SEND ===")
+                print(json.dumps(output, ensure_ascii=False))
+
+        print(f"\n🎉 {len(results)}개 영상 생성 완료!")
+
+if __name__ == '__main__':
+    main()

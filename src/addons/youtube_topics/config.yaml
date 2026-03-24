@@ -1,0 +1,29 @@
+# YouTube Topics Addon Configuration
+youtube_topics:
+  # Discord 채널 ID (📺유튜브-주제)
+  discord_channel: "1478998563617902663"
+
+  # LLM 모델
+  model: haiku
+
+  # 주제 수
+  counts:
+    kr_stocks: 3
+    us_stocks: 4
+    market: 3
+    insight: 3
+    valuechain: 3
+    thesis: 3
+
+  # YouTube 검색 설정
+  youtube:
+    # 검색량/경쟁률 추정을 위한 검색어 변환 언어
+    lang: ko
+    # 결과 캐시 (분)
+    cache_minutes: 60
+
+  # 로깅
+  logging:
+    level: INFO
+    save_results: true
+    results_path: "logs/youtube_topics"

@@ -1,0 +1,7 @@
+Not enough minerals.
+
+{hook}
+
+{body}
+
+{conclusion}

@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-22",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-22)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 🔥 바이오 신약 승인 급증, 제약주 수혜 가속화 ⚔️3 🔍1 `G:0 N:0`\n   → REGN - Dupixent 블록버스터 + 면역항암제 파이프라인, AMGN - 비만치료제 MariTide + 배당 2.9%\n2. 💊 GLP-1 비만약 FDA 승인 확대, 제약주 강세 ⚔️5 🔍1 `G:0 N:0`\n   → AMGN - MariTide 경쟁 제품 + 배당 수혜, REGN - 비만 관련 대사질환 치료제 포트폴리오\n3. ⚔️ 트럼프 관세 협박, 방산·리쇼어링주 기대 ⚔️5 🔍1 `G:0 N:0`\n   → LMT - 미국 제조업 리쇼어링 수혜 + P/E 29.2x 저평가, GE - 국내 생산 기반 강점\n4. 📈 유가·금리 동반 상승, 금융·에너지 양면 수혜 ⚔️4 🔍1 `G:0 N:0`\n   → JPM - 대형은행 다각화 + P/E 14.3x 저평가 + 배당 2.1%, XOM - 업스트림·다운스트림 밸류체인 + 배당 2.6%\n5. ⚡ 에너지 섹터 선도, 배당 3% 이상 에너지주 재평가 ⚔️2 🔍1 `G:0 N:0`\n   → CVX - 고배당 3.5% + 유가 상승 수혜 + 퍼미안 분지, XOM - 배당 2.6% + 에너지 섹터 모멘텀\n\n**🇰🇷 국내 수혜종목 TOP**\n1. 🖥️ 삼성전자, 반도체 +13.4% 강세 속 HBM 수혜 기대 ⚔️4 🔍1 `G:1 N:1`\n2. 🏦 KB금융, NIM 안정화 + 밸류업 + 배당 확대 ⚔️5 🔍1 `G:0 N:0`\n3. ⛴️ 현대중공업, 조선 +20.5% 강세 속 수주 호황 ⚔️3 🔍1 `G:0 N:0`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. XOM, 에너지 강세 + 배당 2.6% 안정주 ⚔️2 🔍1 `G:0 N:0`\n2. CVX, 고배당 3.5% + 유가 상승 수혜 ⚔️5 🔍1 `G:0 N:0`\n3. LMT, 관세·리쇼어링 수혜 + P/E 저평가 ⚔️5 🔍1 `G:0 N:0`\n4. JPM, 대형은행 + P/E 14.3x 저평가 + 배당 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. ⚠️ GLP-1 약물 확산, KO·PG 음료·스낵 수요 감소 경고 ⚔️5 🔍1 `G:0 N:0`\n2. ❌ AMD P/E 77배 + 관세 리스크, 조정 경고 ⚔️5 🔍1 `G:0 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "🔥 바이오 신약 승인 급증, 제약주 수혜 가속화",
+        "query": "바이오제약 신약 승인",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 125357,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "💊 GLP-1 비만약 FDA 승인 확대, 제약주 강세",
+        "query": "GLP-1 비만약 주가",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1142,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "⚔️ 트럼프 관세 협박, 방산·리쇼어링주 기대",
+        "query": "트럼프 관세 방산주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3753,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "📈 유가·금리 동반 상승, 금융·에너지 양면 수혜",
+        "query": "유가 금리 금융주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 38030,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "⚡ 에너지 섹터 선도, 배당 3% 이상 에너지주 재평가",
+        "query": "에너지주 배당 투자",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 807017,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "🖥️ 삼성전자, 반도체 +13.4% 강세 속 HBM 수혜 기대",
+        "query": "삼성전자 HBM 주가",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 20916,
+        "google_trend": 1,
+        "naver_suggest": 1
+      },
+      {
+        "title": "🏦 KB금융, NIM 안정화 + 밸류업 + 배당 확대",
+        "query": "KB금융 밸류업 배당",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1105,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "⛴️ 현대중공업, 조선 +20.5% 강세 속 수주 호황",
+        "query": "현대중공업 조선 주가",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 184096,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "XOM, 에너지 강세 + 배당 2.6% 안정주",
+        "query": "XOM 에너지 배당",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 923353,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "CVX, 고배당 3.5% + 유가 상승 수혜",
+        "query": "CVX 배당 주가",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3737,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "LMT, 관세·리쇼어링 수혜 + P/E 저평가",
+        "query": "LMT 방산주 투자",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 529,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "JPM, 대형은행 + P/E 14.3x 저평가 + 배당",
+        "query": "JPM 금융주 저평가",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 390,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "⚠️ GLP-1 약물 확산, KO·PG 음료·스낵 수요 감소 경고",
+        "query": "KO PG GLP-1 리스크",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 7309,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "❌ AMD P/E 77배 + 관세 리스크, 조정 경고",
+        "query": "AMD 고평가 조정",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 4462,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

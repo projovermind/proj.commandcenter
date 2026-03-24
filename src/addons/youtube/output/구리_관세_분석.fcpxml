@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.11">
+    <resources>
+        <format id="r0" name="FFVideoFormat1080p30" frameDuration="1/30s" width="1920" height="1080" />
+        <asset id="r1" name="photo_01_copper_ore_mineral" src="file:///tmp/commandcenter_media/photo_01_copper_ore_mineral.jpg" hasAudio="0" hasVideo="1" format="r0" />
+        <asset id="r2" name="photo_04_factory_manufacturin" src="file:///tmp/commandcenter_media/photo_04_factory_manufacturin.jpg" hasAudio="0" hasVideo="1" format="r0" />
+    </resources>
+    <library>
+        <event name="구리_관세_분석">
+            <project name="구리_관세_분석">
+                <sequence format="r0" duration="20s" tcStart="0s" tcFormat="NDF">
+                    <spine>
+                        <asset-clip ref="r1" offset="0s" duration="5s" name="사진_01" format="r0" />
+                        <gap offset="5s" duration="5s" name="빈_02" />
+                        <gap offset="10s" duration="5s" name="기사_03">
+                            <title offset="0s" duration="5s" name="트럼프 대통령이 중국산 구리에 25%">
+                                <text>
+                                    <text-style font="AppleSDGothicNeo-Bold" fontSize="60" fontColor="1 1 1 1" strokeColor="0 0 0 1" strokeWidth="2" alignment="center">트럼프 대통령이 중국산 구리에 25% 관세를 부과한다고 발표했습니다.</text-style>
+                                </text>
+                                <param name="Position" key="9999/999166631/999166633/2" value="0 0" />
+                            </title>
+                        </gap>
+                        <asset-clip ref="r2" offset="15s" duration="5s" name="사진_04" format="r0" />
+                    </spine>
+                </sequence>
+            </project>
+        </event>
+    </library>
+</fcpxml>

@@ -1,0 +1,54 @@
+[
+  {
+    "segment": 1,
+    "text": "구리 가격이 톤당 1만 달러를 돌파했습니다",
+    "media_type": "stock_photo",
+    "prompt": null,
+    "search_query": "구리",
+    "search_type": "image",
+    "media_result": {
+      "success": true,
+      "file_path": "/Volumes/Core/Vault/💻 Projects/CommandCenter/src/addons/youtube/output/테스트_구리분석/media/photo_01_구리.jpg",
+      "source": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Cu-Scheibe.JPG/1280px-Cu-Scheibe.JPG",
+      "query": "구리",
+      "title": "File:Cu-Scheibe.JPG",
+      "license": "Wikimedia Commons (CC)"
+    }
+  },
+  {
+    "segment": 2,
+    "text": "시장은 공포에 빠졌고, 원자재 관련주가 일제히 급락했습니다",
+    "media_type": "ai_video",
+    "prompt": "Dark trading floor bathed in red panic lights, oil derricks tilting and collapsing, gold bars cascading from shelves, red candlestick charts plummeting vertically, copper metal rolling everywhere, papers flying, massive bear shadow looming, cinematic lighting, no text no letters no symbols"
+  },
+  {
+    "segment": 3,
+    "text": "트럼프 대통령이 중국산 구리에 25% 관세를 부과한다고 발표했습니다",
+    "media_type": "news_article",
+    "prompt": null,
+    "search_query": "트럼프 중국산 구리 관세 발표",
+    "search_type": "naver_news",
+    "media_result": {
+      "success": true,
+      "query": "트럼프 중국산 구리 관세 발표",
+      "source": "naver_rss"
+    }
+  },
+  {
+    "segment": 4,
+    "text": "반도체 공장 증설이 본격화되고 있습니다.",
+    "media_type": "stock_photo",
+    "prompt": null,
+    "search_query": "반도체 공장",
+    "search_type": "image",
+    "media_result": {
+      "success": false,
+      "file_path": null,
+      "source": "none",
+      "url": null,
+      "query": "반도체 공장",
+      "message": "이미지 검색 실패. 모든 소스에서 결과를 찾지 못했습니다."
+    }
+  }
+]

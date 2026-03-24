@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""
+키워드 기반 영상 프롬프트 생성기
+대본 키워드 → Kling AI 프롬프트 자동 생성
+"""
+
+from typing import List, Dict
+import re
+
+
+class VideoPromptGenerator:
+    """키워드 기반 영상 프롬프트 생성기"""
+    
+    def __init__(self):
+        # LLM 클라이언트
+        try:
+            import sys
+            sys.path.insert(0, "/Volumes/Core/Vault/💻 Projects/Project Overmind/src")
+            from utils.llm_client import call_llm_openai
+            self.call_llm = call_llm_openai
+            self.use_llm = True
+        except Exception as e:
+            print(f"⚠️ LLM 클라이언트 로드 실패: {e}")
+            self.use_llm = False
+        
+        # 문장 패턴 → 시각적 상황 매핑
+        self.patterns = {
+            # 기술/실패 패턴
+            r"기술력.*부족": "engineering team testing prototype with errors, failed experiment in lab, technical difficulties visualization, frustrated researchers, red warning indicators",
+            r"기술.*뒤쳐": "technological gap visualization, competitor ahead in development, outdated equipment comparison, innovation lag graphics",
+            
+            # 독점/공급 패턴
+            r"독점.*공급": "single factory operating while others idle, exclusive supply chain visualization, monopoly graphics with one active production line",
+            r"물량.*독점": "cargo ships loading from one port only, exclusive distribution graphics, bottleneck visualization",
+            
+            # 수요/공급 패턴
+            r"수요.*폭발": "demand surge with overflowing orders, inventory depletion, customers waiting in line, supply shortage crisis",
+            r"공급.*부족": "empty warehouse shelves, out of stock indicators, production unable to meet demand, scarcity visualization",
+            
+            # 상승/폭등 패턴
+            r"주가.*폭등": "stock chart skyrocketing with dramatic upward curve, investors celebrating, bullish market euphoria, price explosion graphics",
+            r"금값.*치솟": "gold price chart with sharp vertical increase, precious metals rally, safe haven demand surge",
+            r"미친.*날뛰": "volatile market with extreme price swings, chaotic trading floor, unpredictable movements, market frenzy",
+            
+            # 하락/폭락 패턴
+            r"주가.*폭락": "stock chart crashing down sharply, panic selling visualization, bear market crash, investors in shock",
+            r"가격.*붕괴": "price collapse graphics, value plummeting, market crash indicators, red warning everywhere",
+            
+            # 경쟁/추격 패턴
+            r"따라잡.*년": "timeline visualization showing technology gap, competitor catching up progress bar, years of development lag",
+            r"경쟁사.*추격": "competitor gaining market share, rivalry graphics, market battle visualization, closing the gap",
+            
+            # 밸류에이션 패턴
+            r"PER.*배": "P/E ratio gauge showing overvaluation, valuation metrics dashboard, price-to-earnings comparison charts",
+            r"밸류에이션.*과열": "overvalued market indicators, bubble warning signs, stretched valuation graphics, red zone metrics",
+            
+            # 영업이익/실적 패턴
+            r"영업이익률.*진입": "profit margin chart breaking through threshold, financial performance milestone, earnings surge celebration",
+            r"실적.*개선": "earnings improvement graphics, quarterly results turnaround, better-than-expected performance charts",
+        }
+        
+        # 프롬프트 템플릿
+        self.templates = {
+            # 상승 템플릿
+            "상승": [
+                "Professional financial visualization showing {asset} {action}, holographic charts with explosive upward trend, real-time market data, modern business aesthetic",
+                "Financial news graphics depicting {asset} {action}, dynamic chart animation, clean data visualization, industrial design elements",
+                "Market analysis visualization of {asset} {action}, trending graphs on holographic display, professional broadcast quality"
+            ],
+            
+            # 하락 템플릿
+            "하락": [
+                "Professional financial visualization showing {asset} {action}, falling charts with red indicators, urgent market data, modern business aesthetic",
+                "Financial news graphics depicting {asset} {action}, downward trending graphs, warning displays, industrial design elements",
+                "Market analysis visualization of {asset} {action}, crashing charts on holographic display, professional broadcast quality"
+            ],
+            
+            # 수급 템플릿
+            "수급": [
+                "Supply-demand visualization for {asset}, holographic balance charts, inventory levels, production metrics, professional industrial aesthetic",
+                "Market dynamics graphics showing {asset} supply and {demand_status}, real-time data flows, clean business visualization"
+            ],
+            
+            # 기업/시장 템플릿
+            "기업": [
+                "Corporate analysis dashboard for {asset}, holographic metrics, revenue charts, market position visualization, professional business aesthetic",
+                "Company profile visualization for {asset}, key financial indicators, growth metrics, clean data presentation"
+            ],
+            
+            # 분석 템플릿
+            "분석": [
+                "Financial analysis visualization for {asset}, {metric} charts, comparative data, professional investment aesthetic, holographic displays",
+                "Valuation dashboard for {asset}, {metric} trends, historical comparison, modern business graphics"
+            ]
+        }
+    
+    def extract_keywords(self, text: str) -> List[str]:
+        """텍스트에서 키워드 추출"""
+        keywords = []
+        
+        for keyword_ko in self.keywords.keys():
+            if keyword_ko in text:
+                keywords.append(keyword_ko)
+        
+        return keywords
+    
+    def classify_category(self, keywords: List[str]) -> str:
+        """키워드 기반 카테고리 분류"""
+        
+        # 상승 키워드
+        if any(k in ["치솟다", "치솟았습니다", "폭등하다", "폭등하고", "급등하다", "오르다", "상승하다", "날뛰다", "날뛰고"] for k in keywords):
+            return "상승"
+        
+        # 하락 키워드
+        if any(k in ["폭락하다", "급락하다", "떨어지다", "하락하다", "곤두받치다"] for k in keywords):
+            return "하락"
+        
+        # 수급 키워드
+        if any(k in ["수요", "공급", "부족", "과잉", "독점"] for k in keywords):
+            return "수급"
+        
+        # 분석 키워드
+        if any(k in ["밸류에이션", "PER", "영업이익", "실적"] for k in keywords):
+            return "분석"
+        
+        # 기본
+        return "기업"
+    
+    def generate_prompt(self, text: str) -> str:
+        """텍스트 → 영상 프롬프트 생성 (LLM 기반)"""
+        
+        if self.use_llm:
+            # LLM 기반 프롬프트 생성
+            try:
+                system_prompt = """You are a video prompt expert for financial/tech content.
+
+Convert Korean sentences into detailed English video prompts with CREATIVE METAPHORS AND ANALOGIES.
+
+Guidelines:
+- Use relatable metaphors (games, sports, everyday situations)
+- Make it fun and intuitive to understand
+- Create vivid, specific visual descriptions
+- 40-60 words maximum
+- No text/words in the video
+- 3D animation with cel-shading, industrial/sci-fi aesthetic
+- Professional but engaging style
+
+Examples:
+Input: "이 HBM은 AI칩에 반드시 필요한 칩입니다"
+Output: "HBM chip as the heart of an AI robot, pumping energy through circuits like blood vessels, robot powering up with glowing veins"
+
+Input: "하이닉스는 HBM3E 12단을 세계 최초로 양산했지만 삼성은 기술력이 부족합니다"
+Output: "Two StarCraft factories side by side, left factory has completed addon while right factory's addon explodes mid-construction, dramatic comparison with sparks and smoke"
+
+Input: "독점 공급하고 있습니다"
+Output: "Single player dominating the game map while others watch from sidelines, monopoly visualization with exclusive territory marked in gold"
+
+Be CREATIVE with metaphors. Think: games, sports, cooking, construction, nature, etc.
+
+Output ONLY the English prompt, no explanation."""
+
+                response = self.call_llm(
+                    user_prompt=text,
+                    system=system_prompt,
+                    model="gpt-4o-mini"  # OpenAI 빠르고 저렴
+                )
+                
+                return response.strip()
+                
+            except Exception as e:
+                print(f"⚠️ LLM 호출 실패: {e}")
+                # Fallback to default
+                return "Professional financial news visualization with holographic displays, modern business aesthetic"
+        else:
+            # Fallback
+            return "Professional financial news visualization with holographic displays, modern business aesthetic"
+    
+    def generate_prompts_from_script(self, script: str) -> List[Dict[str, str]]:
+        """대본 → 분절별 프롬프트 리스트"""
+        
+        # 분절 분리 (간단히 문장 단위)
+        sentences = re.split(r'[.!?]\s+', script)
+        
+        prompts = []
+        for i, sentence in enumerate(sentences, 1):
+            if not sentence.strip():
+                continue
+            
+            prompt = self.generate_prompt(sentence)
+            prompts.append({
+                "segment": i,
+                "text": sentence,
+                "prompt": prompt
+            })
+        
+        return prompts
+
+
+if __name__ == "__main__":
+    # 테스트
+    generator = VideoPromptGenerator()
+    
+    test_cases = [
+        "금값이 치솟았습니다",
+        "하이닉스 주가가 폭등하고 있습니다",
+        "HBM 수요가 폭발하고 있는데 공급이 부족합니다",
+        "PER이 20배를 넘었습니다"
+    ]
+    
+    print("=== 키워드 기반 프롬프트 생성 테스트 ===\n")
+    
+    for test in test_cases:
+        prompt = generator.generate_prompt(test)
+        keywords = generator.extract_keywords(test)
+        category = generator.classify_category(keywords)
+        
+        print(f"입력: {test}")
+        print(f"키워드: {keywords}")
+        print(f"카테고리: {category}")
+        print(f"프롬프트: {prompt}")
+        print()

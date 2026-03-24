@@ -1,0 +1,14 @@
+[
+  {
+    "segment": 1,
+    "text": "이후 텍스트파일을 보내는게 맞지",
+    "media_type": "ai_video",
+    "prompt": "네, 맞습니다. \n\nKorean financial sentences를 보내주시면 즉시 English video scene prompts로 변환해드립니다.\n\n한국 주식시장, 거시경제, 금융뉴스 관련 문장을 보내주세요.\n\nReady for input."
+  },
+  {
+    "segment": 2,
+    "text": "여기서말고 커멘드센터 서버에 채널하나 만들어서 거기에서 진행하자",
+    "media_type": "ai_video",
+    "prompt": "I appreciate the message, but I should clarify my role:\n\nI'm a video prompt specialist designed specifically to convert **Korean financial sentences into English video scene descriptions** for stock market/macroeconomic YouTube content.\n\nI don't have access to external servers or channels, and I work within this conversation interface.\n\n**Please provide Korean financial sentences**, and I'll convert them into concrete video scene prompts following all the rules:\n- No text/numbers/labels in videos\n- 30-50 words max\n- Real financial environments only\n- Cinematic lighting descriptions\n\n**Example:** \n- Input: \"금리를 인상했습니다\" \n- Output: [video description with vault, pressure gauge, no text]\n\nReady for your Korean financial content. What shall I convert?"
+  }
+]

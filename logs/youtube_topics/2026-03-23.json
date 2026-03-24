@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-23",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-23)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. FDA 신약 승인 러시...바이오 제약사 블록버스터 성장 신호 ⚔️3 🔍1 `G:0 N:0`\n   → REGN - Dupixent 블록버스터 + 면역항암제 강세, AMGN - MariTide 비만치료제 + 바이오시밀러 포트폴리오, VRTX - 낭포성섬유증 독점 + 유전자편집 파이프라인\n2. GLP-1 비만치료제 폭발...음료 간식주 소비 감소 리스크 ⚔️5 🔍1 `G:0 N:0`\n   → AMGN - 비만 치료제 경쟁 시장 확대로 장기 성장성, KO 주의 - GLP-1 확산 시 음료 소비 둔화 우려, PG 주의 - 소비 패턴 변화 장기 리스크\n3. 에너지 섹터 리더 +8.1%...배당 수익률 극대화 기회 ⚔️4 🔍1 `G:3 N:0`\n   → XOM - 2.6% 배당 + 상류 하류 전주기 수익 구조, CVX - 3.5% 고배당 + 퍼미안 분지 핵심 생산, XLE ETF - 섹터 모멘텀 지속 중\n4. 금리 방향성 불확실...대형 은행주 방어 + 배당 이중 수익 ⚔️5 🔍1 `G:1 N:0`\n   → JPM - P/E 14.3x 저평가 + 2.1% 배당 + 다각화 수익, GS - M&A 리바운드 + 트레이딩 수익 강세, KB금융 - 밸류업 프로그램 + 배당 확대 기대\n5. 미중 관세 전쟁...미국 리쇼어링과 방산주 양극화 ⚔️5 🔍1 `G:0 N:0`\n   → LMT - 미국 제조업 리쇼어링 수혜 + P/E 29.2x 저평가, GE - 에너지 방산 노출 확대로 이중 수혜, 반도체 주의 - 대중국 수출 규제 리스크 증가\n\n**🇰🇷 국내 수혜종목 TOP**\n1. 조선주, +20.5% 모멘텀...하이엔드 수주 모멘텀 포착 ⚔️3 🔍1 `G:1 N:0`\n2. KB금융, 밸류업 프로그램 + 배당 확대...금융주 1순위 ⚔️3 🔍1 `G:0 N:3`\n3. SK하이닉스, HBM 집중 수혜...반도체 약세 중 상대 강세 ⚔️2 🔍2 `G:2 N:10`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. XOM, 에너지 주도 + 배당 2.6%...HOLD 강한 신호 ⚔️5 🔍1 `G:0 N:0`\n2. JPM, 금리 불확실성 속 은행주...P/E 14.3x 저평가 ⚔️5 🔍1 `G:0 N:0`\n3. MSFT, Azure AI 성장 + 스마트머니 감지...기술주 기대 ⚔️3 🔍1 `G:1 N:9`\n4. AMD 경고, P/E 76.8x 고평가...변동성 54% 고위험 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. GILD 이미 SELL 신호...바이오 테마 피크 경고 구간 ⚔️5 🔍1 `G:0 N:0`\n2. 반도체 +13.4% 강세 vs 메모리 공급과잉...바닥 확인 대기 ⚔️5 🔍1 `G:1 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "FDA 신약 승인 러시...바이오 제약사 블록버스터 성장 신호",
+        "query": "FDA 신약 승인 제약주",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 101256,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "GLP-1 비만치료제 폭발...음료 간식주 소비 감소 리스크",
+        "query": "웨고비 고용량 식음료",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 709,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "에너지 섹터 리더 +8.1%...배당 수익률 극대화 기회",
+        "query": "유가 상승 에너지 배당주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 14485,
+        "google_trend": 3,
+        "naver_suggest": 0
+      },
+      {
+        "title": "금리 방향성 불확실...대형 은행주 방어 + 배당 이중 수익",
+        "query": "미국 은행 NIM 금리",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1070,
+        "google_trend": 1,
+        "naver_suggest": 0
+      },
+      {
+        "title": "미중 관세 전쟁...미국 리쇼어링과 방산주 양극화",
+        "query": "트럼프 관세 방산주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3741,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "조선주, +20.5% 모멘텀...하이엔드 수주 모멘텀 포착",
+        "query": "조선 현대중공업 주가",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 185028,
+        "google_trend": 1,
+        "naver_suggest": 0
+      },
+      {
+        "title": "KB금융, 밸류업 프로그램 + 배당 확대...금융주 1순위",
+        "query": "KB금융 배당주",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 78156,
+        "google_trend": 0,
+        "naver_suggest": 3
+      },
+      {
+        "title": "SK하이닉스, HBM 집중 수혜...반도체 약세 중 상대 강세",
+        "query": "SK하이닉스 HBM",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 646839,
+        "google_trend": 2,
+        "naver_suggest": 10
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "XOM, 에너지 주도 + 배당 2.6%...HOLD 강한 신호",
+        "query": "엑손모빌 배당주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1937,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "JPM, 금리 불확실성 속 은행주...P/E 14.3x 저평가",
+        "query": "JP모건 은행주",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 3772,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "MSFT, Azure AI 성장 + 스마트머니 감지...기술주 기대",
+        "query": "마이크로소프트 클라우드",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 169108,
+        "google_trend": 1,
+        "naver_suggest": 9
+      },
+      {
+        "title": "AMD 경고, P/E 76.8x 고평가...변동성 54% 고위험",
+        "query": "AMD 반도체 평가",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 5146,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "GILD 이미 SELL 신호...바이오 테마 피크 경고 구간",
+        "query": "길리어드 제약 매도",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 2027,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "반도체 +13.4% 강세 vs 메모리 공급과잉...바닥 확인 대기",
+        "query": "반도체 메모리 초과공급",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 1415,
+        "google_trend": 1,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}

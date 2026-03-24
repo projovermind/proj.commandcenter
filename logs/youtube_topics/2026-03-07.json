@@ -1,0 +1,144 @@
+{
+  "date": "2026-03-07",
+  "topics_generated": 14,
+  "youtube_scored": 14,
+  "discord_sent": true,
+  "errors": [],
+  "message": "📺 **오늘의 유튜브 주제 추천** (2026-03-07)\n\n\n**🔥 오늘의 핫 시황 → 수혜종목**\n1. 관세전쟁 격화, 수혜주는 따로 있다 ⚔️4 🔍1 `G:0 N:8`\n   → LMT - 미국 내 제조 리쇼어링, GE - 국내 생산 기반\n2. 바이오 혁신, 주목해야 할 종목은? ⚔️2 🔍1 `G:0 N:0`\n   → REGN - 면역항암제 파이프라인, AMGN - 비만치료제 MariTide\n3. GLP-1 비만치료제, 시장 변화 예고 ⚔️5 🔍1 `G:0 N:3`\n   → AMGN - 치료제 파이프라인, REGN - 연구 진행 중\n4. 금리 인상 배경, 은행주의 대처법 ⚔️4 🔍1 `G:0 N:0`\n   → MDU - 순이자마진 개선, LYB - 성장 기대\n5. 반도체 업종 강세, 공격적으로 투자해야 할 시기 ⚔️1 🔍2 `G:1 N:1`\n   → TSM - 저평가 상태, NVDA - AI 서버 수요 증가\n\n**🇰🇷 국내 수혜종목 TOP**\n1. SK하이닉스, 반도체 수출 급증의 최대 수혜 ⚔️2 🔍2 `G:4 N:9`\n2. 삼성전자, 반도체 강세를 타고 ⚔️2 🔍2 `G:27 N:10`\n3. LG화학, 배터리 수혜가 기대된다 ⚔️2 🔍2 `G:0 N:10`\n\n**🇺🇸 미국 수혜종목 TOP**\n1. LMT, 방산 STRONG_BUY 시그널 확인 ⚔️4 🔍1 `G:0 N:1`\n2. MSFT, AI 통합으로 성장 가속 ⚔️3 🔍1 `G:0 N:2`\n3. CVX, 고배당 매력으로 주목 ⚔️5 🔍1 `G:0 N:2`\n4. TSM, 저평가 반도체 주식 ⚔️5 🔍1 `G:0 N:0`\n\n**🔄 역발상**\n1. AMD 매도 신호, 반도체인데 왜? ⚔️3 🔍1 `G:0 N:1`\n2. AAPL, 공급망 리스크 주목 ⚔️3 🔍1 `G:1 N:0`\n\n> ⚔️ 경쟁률 (높을수록 블루오션) | 🔍 복합검색량 (YT+Google+Naver)\n> G=구글트렌드(0~100) | N=네이버 자동완성수\n> *Powered by Project Overmind*",
+  "topics": {
+    "hot_theme": [
+      {
+        "title": "관세전쟁 격화, 수혜주는 따로 있다",
+        "query": "관세 수혜주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 16427,
+        "google_trend": 0,
+        "naver_suggest": 8
+      },
+      {
+        "title": "바이오 혁신, 주목해야 할 종목은?",
+        "query": "바이오 수혜주",
+        "competition": 2,
+        "volume": 1,
+        "yt_estimated": 980591,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "GLP-1 비만치료제, 시장 변화 예고",
+        "query": "GLP-1 비만 치료제",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 6099,
+        "google_trend": 0,
+        "naver_suggest": 3
+      },
+      {
+        "title": "금리 인상 배경, 은행주의 대처법",
+        "query": "금리 인상 영향 은행주",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 17410,
+        "google_trend": 0,
+        "naver_suggest": 0
+      },
+      {
+        "title": "반도체 업종 강세, 공격적으로 투자해야 할 시기",
+        "query": "반도체 주식 추천",
+        "competition": 1,
+        "volume": 2,
+        "yt_estimated": 1072649,
+        "google_trend": 1,
+        "naver_suggest": 1
+      }
+    ],
+    "kr_pick": [
+      {
+        "title": "SK하이닉스, 반도체 수출 급증의 최대 수혜",
+        "query": "SK하이닉스 주가 전망",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 944916,
+        "google_trend": 4,
+        "naver_suggest": 9
+      },
+      {
+        "title": "삼성전자, 반도체 강세를 타고",
+        "query": "삼성전자 주가",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 750019,
+        "google_trend": 27,
+        "naver_suggest": 10
+      },
+      {
+        "title": "LG화학, 배터리 수혜가 기대된다",
+        "query": "LG화학 주가",
+        "competition": 2,
+        "volume": 2,
+        "yt_estimated": 708055,
+        "google_trend": 0,
+        "naver_suggest": 10
+      }
+    ],
+    "us_pick": [
+      {
+        "title": "LMT, 방산 STRONG_BUY 시그널 확인",
+        "query": "LMT 주가",
+        "competition": 4,
+        "volume": 1,
+        "yt_estimated": 39219,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "MSFT, AI 통합으로 성장 가속",
+        "query": "MSFT 주가",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 167638,
+        "google_trend": 0,
+        "naver_suggest": 2
+      },
+      {
+        "title": "CVX, 고배당 매력으로 주목",
+        "query": "CVX 배당",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 5733,
+        "google_trend": 0,
+        "naver_suggest": 2
+      },
+      {
+        "title": "TSM, 저평가 반도체 주식",
+        "query": "TSM 주가 전망",
+        "competition": 5,
+        "volume": 1,
+        "yt_estimated": 5381,
+        "google_trend": 0,
+        "naver_suggest": 0
+      }
+    ],
+    "contrarian": [
+      {
+        "title": "AMD 매도 신호, 반도체인데 왜?",
+        "query": "AMD 주가 하락",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 155643,
+        "google_trend": 0,
+        "naver_suggest": 1
+      },
+      {
+        "title": "AAPL, 공급망 리스크 주목",
+        "query": "AAPL 주가 전망",
+        "competition": 3,
+        "volume": 1,
+        "yt_estimated": 111763,
+        "google_trend": 1,
+        "naver_suggest": 0
+      }
+    ]
+  }
+}
