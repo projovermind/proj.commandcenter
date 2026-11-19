@@ -2,11 +2,10 @@
 
 import importlib.util
 import sys
-from pathlib import Path
 
-_OVERMIND_CONFIG_PATH = Path(
-    "/Volumes/Core/Vault/\U0001f4bb Projects/Project Overmind/src/utils/config.py"
-)
+from utils import OVERMIND_SRC
+
+_OVERMIND_CONFIG_PATH = OVERMIND_SRC / "utils" / "config.py"
 
 _spec = importlib.util.spec_from_file_location(
     "overmind_config", str(_OVERMIND_CONFIG_PATH)

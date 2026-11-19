@@ -10,7 +10,8 @@ from typing import Any
 log = logging.getLogger(__name__)
 
 # Overmind 프로젝트 루트 (데이터 소스)
-_OVERMIND_ROOT = Path("/Volumes/Core/Vault/\U0001f4bb Projects/Project Overmind")
+from utils import OVERMIND_ROOT as _OVERMIND_ROOT
+
 _DB_DIR = _OVERMIND_ROOT / "db"
 
 

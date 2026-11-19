@@ -21,7 +21,7 @@ from utils.llm_client import call_llm, LLMModel
 log = logging.getLogger(__name__)
 
 # Overmind 프로젝트 루트
-_OVERMIND_ROOT = Path("/Volumes/Core/Vault/\U0001f4bb Projects/Project Overmind")
+from utils import OVERMIND_ROOT as _OVERMIND_ROOT
 
 
 class ScriptGenerator(ScriptDataMixin, ScriptReportMixin, ScriptShortsMixin):

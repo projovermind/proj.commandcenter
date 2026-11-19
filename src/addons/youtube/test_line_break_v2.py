@@ -10,7 +10,7 @@ from openai import OpenAI
 
 def load_keys():
     """API 키 로드"""
-    with open('/Volumes/Core/Vault/💻 Projects/Project Overmind/src/config/zhipu_keys.json') as f:
+    with open('/Volumes/Core/Vault/hivemind/💻 Projects/Project Overmind/src/config/zhipu_keys.json') as f:
         data = json.load(f)
     return data['keys'], data.get('base_url', 'https://open.bigmodel.cn/api/paas/v4/')
 

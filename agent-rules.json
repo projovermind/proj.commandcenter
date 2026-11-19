@@ -19,32 +19,32 @@
       "role": "캐릭터 기반 영상 프롬프트 생성",
       "description": "캐릭터 DB 기반 프롬프트 생성. 키워드 추출, 템플릿 조합, 고유명사 치환.",
       "file": "addons/youtube/character_video_prompt_generator.py",
-      "model": "glm-5",
-      "model_note": "템플릿 기반 — GLM-5 충분"
+      "model": "claude-sonnet-4-6",
+      "model_note": "템플릿 기반 — Sonnet 사용"
     },
     "video_prompt_generator": {
       "name": "🎬 영상 프롬프트 생성기",
       "role": "키워드 기반 영상 프롬프트",
       "description": "대본 키워드 → 영상 프롬프트 변환. 40+ 금융 패턴 매칭.",
       "file": "addons/youtube/video_prompt_generator.py",
-      "model": "glm-5",
-      "model_note": "패턴 매칭 — GLM-5 충분"
+      "model": "claude-sonnet-4-6",
+      "model_note": "패턴 매칭 — Sonnet 사용"
     },
     "kling_prompt_generator": {
       "name": "🎬 클링 프롬프트 생성기",
       "role": "Kling AI 영상 프롬프트",
       "description": "카테고리별 StarCraft 스타일 프롬프트 생성.",
       "file": "addons/kling_video/prompt_generator.py",
-      "model": "glm-5",
-      "model_note": "카테고리 분류 — GLM-5 충분"
+      "model": "claude-sonnet-4-6",
+      "model_note": "카테고리 분류 — Sonnet 사용"
     },
     "linebreak_agent": {
       "name": "📄 줄바꿈 에이전트",
       "role": "유튜브 자막용 줄바꿈",
       "description": "20자 이하 단위 분할. 의미 단위 줄바꿈.",
       "file": "addons/youtube/llm_linebreak_agent.py",
-      "model": "glm-5",
-      "model_note": "단순 분할 — GLM-5 충분"
+      "model": "claude-sonnet-4-6",
+      "model_note": "단순 분할 — Sonnet 사용"
     }
   }
 }

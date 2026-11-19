@@ -1,7 +1,7 @@
 """YouTube Topics Addon -- 메인 실행 파일.
 
 매일 아침 7시(KST) 실행:
-    cd "/Volumes/Core/Vault/\U0001f4bb Projects/CommandCenter/src"
+    cd "/Volumes/Core/Vault/hivemind/\U0001f4bb Projects/CommandCenter/src"
     python -m addons.youtube_topics.addon
 """
 

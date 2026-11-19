@@ -18,9 +18,8 @@ def _load_bot_token() -> str:
     """Overmind 봇 토큰 로드 (secrets.json)."""
     try:
         import json as _json
-        from pathlib import Path
-        _overmind_root = Path("/Volumes/Core/Vault/\U0001f4bb Projects/Project Overmind")
-        secrets_path = _overmind_root / "src" / "config" / "secrets.json"
+        from utils import OVERMIND_SRC
+        secrets_path = OVERMIND_SRC / "config" / "secrets.json"
         if secrets_path.exists():
             data = _json.loads(secrets_path.read_text(encoding="utf-8"))
             return data.get("overmind_bot_token", "")

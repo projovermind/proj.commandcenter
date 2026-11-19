@@ -8,7 +8,7 @@ import json
 import time
 from typing import Dict
 
-CHARACTERS_DB_PATH = "/Volumes/Core/Vault/💻 Projects/Project Overmind/db/video_characters.json"
+CHARACTERS_DB_PATH = "/Volumes/Core/Vault/hivemind/💻 Projects/Project Overmind/db/video_characters.json"
 
 
 class CharacterManager:

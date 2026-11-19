@@ -10,13 +10,10 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-# CommandCenter project root  (src/utils -> src -> CommandCenter)
-_CC_ROOT = Path(__file__).resolve().parent.parent.parent
-_CC_PROMPTS_DIR = _CC_ROOT / "config" / "prompts"
+from utils import COMMANDCENTER_ROOT as _CC_ROOT, OVERMIND_SRC
 
-# Overmind project root
-_OVERMIND_ROOT = Path("/Volumes/Core/Vault/\U0001f4bb Projects/Project Overmind")
-_OVERMIND_PROMPTS_DIR = _OVERMIND_ROOT / "src" / "config" / "prompts"
+_CC_PROMPTS_DIR = _CC_ROOT / "config" / "prompts"
+_OVERMIND_PROMPTS_DIR = OVERMIND_SRC / "config" / "prompts"
 
 
 @lru_cache(maxsize=None)

@@ -8,9 +8,20 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_OVERMIND_LLM_PATH = Path(
-    "/Volumes/Core/Vault/\U0001f4bb Projects/Project Overmind/src/utils/llm_client.py"
+# CommandCenter 와 Project Overmind 는 같은 "Projects" 디렉토리의 형제.
+# 절대경로를 박아두면 Vault 가 이동할 때 조용히 깨지므로(실제로 hivemind/ 세그먼트가
+# 추가되면서 한 번 깨졌음) 이 파일 위치에서 상대적으로 유도한다.
+#   .../Projects/CommandCenter/src/utils/llm_client.py → parents[3] == ".../Projects"
+_OVERMIND_LLM_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "Project Overmind" / "src" / "utils" / "llm_client.py"
 )
+
+if not _OVERMIND_LLM_PATH.exists():
+    raise ImportError(
+        f"Project Overmind 의 llm_client 를 찾을 수 없습니다: {_OVERMIND_LLM_PATH}\n"
+        "CommandCenter 와 Project Overmind 가 같은 상위 디렉토리에 있어야 합니다."
+    )
 
 # Ensure Overmind src is on path (needed for Overmind's internal imports)
 _OVERMIND_SRC = str(_OVERMIND_LLM_PATH.parent.parent)
